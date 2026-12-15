@@ -32,10 +32,160 @@
 .strip button{flex:none}
 #branches progress,dialog progress{appearance:none;height:6px;border:0;border-radius:6px;background:#282c36;overflow:hidden}
 progress::-webkit-progress-bar{background:#282c36}progress::-webkit-progress-value{background:var(--g)}
-.plantStages,.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.topics{grid-template-columns:repeat(4,minmax(0,1fr))}.plantStages button,.topics button{background:#20222b;border:1px solid #343744;border-radius:14px;display:grid;justify-items:center;align-content:start;padding:7px 2px;font-size:13px;font-weight:650;overflow-wrap:anywhere}.plantStages .thumb,.topics .thumb{background:none;width:100%;height:62px}.topics .thumb{height:44px}.cropPrice summary{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}.cropPrice b{color:var(--g);margin-left:auto}.cropPrice .thumb{width:36px;height:36px}.cropPrice small{font-size:11px}.slots .thumb{width:100%;height:100%}.cropPrice summary{display:grid;grid-template-columns:38px minmax(0,1fr) 15px;gap:2px 8px}.cropPrice summary .thumb{grid-row:1/3}.cropPrice summary b{grid-column:2;grid-row:2;margin:0}.cropPrice summary:after{grid-column:3;grid-row:1/3}.cropPrice summary span:not(.thumb){grid-row:1;grid-column:2}.cropPrice summary span br{display:none}.cropPrice summary small{display:block}.cropPrice summary{padding:9px 0}.plantStages img{filter:drop-shadow(0 3px 4px #0006)}</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=11"></script>
-<header><button class="logo" onclick="go(0)">ROB<em>RUN</em> <small>APP</small></button><nav></nav><div class="row"><button aria-label="Напоминания" title="Напоминания" class="bell" onclick="go(8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M5 10a7 7 0 0114 0v5l2 3H3l2-3zM10 21h4"/></svg></button><button class="btn" onclick="go(1)">Журнал ↗</button></div></header>
-<main><div id="view"></div><footer><a href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">@robrunapp_bot ↗</a> · Неофициальный помощник ROB RUN · <a href="privacy.html">Конфиденциальность</a> · <button class="link" onclick="credits()">Об источниках</button> · Данные в этом браузере · <button class="link" onclick="backup()">Копия данных</button></footer></main>
-<dialog id="modal"></dialog><div hidden id="msg"></div>
+.plantStages,.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.topics{grid-template-columns:repeat(4,minmax(0,1fr))}.plantStages button,.topics button{background:#20222b;border:1px solid #343744;border-radius:14px;display:grid;justify-items:center;align-content:start;padding:7px 2px;font-size:13px;font-weight:650;overflow-wrap:anywhere}.plantStages .thumb,.topics .thumb{background:none;width:100%;height:62px}.topics .thumb{height:44px}.cropPrice summary{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}.cropPrice b{color:var(--g);margin-left:auto}.cropPrice .thumb{width:36px;height:36px}.cropPrice small{font-size:11px}.slots .thumb{width:100%;height:100%}.cropPrice summary{display:grid;grid-template-columns:38px minmax(0,1fr) 15px;gap:2px 8px}.cropPrice summary .thumb{grid-row:1/3}.cropPrice summary b{grid-column:2;grid-row:2;margin:0}.cropPrice summary:after{grid-column:3;grid-row:1/3}.cropPrice summary span:not(.thumb){grid-row:1;grid-column:2}.cropPrice summary span br{display:none}.cropPrice summary small{display:block}.cropPrice summary{padding:9px 0}.plantStages img{filter:drop-shadow(0 3px 4px #0006)}:root{color-scheme:dark;--panel:#1b1d24;--edge:#343740}
+body{background:radial-gradient(ellipse at 50% 0,#1b1e26 0,transparent 600px),#101115;min-height:100vh}
+button,a,input,select{touch-action:manipulation}
+button,.btn,.tile,.item{transition:background-color .15s,box-shadow .15s,transform .15s}
+button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+button:disabled{opacity:.42}
+button,input,select,.spot span,.line>div,.fields>*,.smallgrid>*,.mix>*{min-width:0}
+input,select{min-height:44px;font-variant-numeric:tabular-nums}
+input[type=checkbox]{min-height:0;width:20px;height:20px;flex-shrink:0;accent-color:var(--g)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=search]{font-size:16px}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+header .bell,.pill,.btn,.tools .pill,.heart,.link{min-height:42px}
+header .bell,.heart{min-width:42px}
+.spot span,.spot b,.line>div,.line>span,.num{overflow-wrap:anywhere;white-space:normal}
+.spot>span{flex:1;text-align:left}
+.spot small.green{flex-shrink:0}
+.card,dialog{border:1px solid var(--edge)}
+dialog{max-height:90dvh;max-width:96vw;padding:0;overscroll-behavior:contain;box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#06070be0;backdrop-filter:blur(4px)}
+dialog form{padding:0 18px 18px}
+dialog form>.row:first-child{position:sticky;top:0;z-index:5;background:#202127;margin:0 -18px 12px;padding:12px 18px;border-bottom:1px solid var(--edge);flex-wrap:nowrap}
+dialog form>.row:first-child h2{margin:0;line-height:1.15;font-size:21px}
+dialog .closeBtn{flex:none;padding:0;width:42px;border-radius:50%;font-size:23px}
+dialog form>button[type=submit],#alertForm .primary{display:flex;width:100%;margin-top:14px;min-height:48px}
+.when{margin:16px 0 6px;padding:0;border:0;min-inline-size:0}
+.when legend{font-size:14px;color:#dcdee7;padding:0}
+.datePair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.datePair input{padding:10px 6px;font-size:15px;max-width:100%;box-sizing:border-box}
+.presets{display:flex;gap:6px;margin:9px 0}
+.presets .pill{flex:1;padding:5px;font-size:12px;line-height:1.2;background:#30333c;border-radius:10px}
+.when small{display:block;color:var(--g);font-size:14px}
+.when small.danger{color:#ff9797}
+.counter{display:flex;align-items:center;margin-top:6px;max-width:100%;padding:2px;background:#121318;border-radius:12px;border:1px solid #393c46}
+.counter input{min-width:0;flex:1;margin:0;padding:4px 0;border:none;text-align:center;font-size:16px;background:none}
+.counter button{background:#2b2e38;border-radius:9px;font-size:21px;min-width:38px;min-height:40px;padding:0}
+.mixrow{display:flex;align-items:center;gap:8px;margin:6px 0;color:#e5e6ee;font-size:14px}
+.mixrow .counter{width:136px;margin:0 0 0 auto}
+.dot{width:10px;height:10px;border-radius:50%;background:#a9f573}
+.color1 .dot{background:#c59afa}.color2 .dot{background:#ffcf63}
+label.upOpt{display:flex;min-height:44px;margin:0;gap:8px;padding:0 4px;cursor:pointer}
+.upOpt input{order:2;margin-left:auto}
+.upOpt:has(:checked){background:#b4ed5514;border-radius:10px;color:var(--g)}
+#calc .slots{margin-bottom:6px}
+#calc{font-size:14px}
+.dash{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px;margin:14px 0}
+.dash button{width:100%;height:100%;min-height:54px;border-radius:14px}
+.dash .btn:not(.primary){background:#21242d;border:1px solid var(--edge)}
+.dash .btn b{color:var(--g);margin-left:6px}
+#wipeBox,#wipeBox span{min-width:0;overflow-wrap:anywhere}
+#wipeBox small{margin-top:4px;font-size:12px}
+#hits:not(:empty){padding:6px 12px;background:var(--panel);border-radius:16px;margin-top:10px}
+.launch .tile,.splash{border:1px solid #ffffff17}
+.launch .tile span{display:flex;align-items:center;justify-content:space-between;right:14px;text-shadow:0 2px 6px #000}
+.launch .tile span:after{content:'›';font-size:22px;color:var(--g)}
+.launch .tile img{transition:transform .35s}
+.splash input{font-size:16px;padding-left:14px;min-height:48px}
+.splash h1{line-height:1.05}
+#live:empty{display:none}
+footer{padding-top:14px;margin-top:22px;border-top:1px solid var(--edge)}
+footer .link,footer a{display:inline-flex;align-items:center;min-height:36px;color:#b8bdca}
+.catalogBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.catalogBar label{display:flex;align-items:center;gap:7px;min-height:42px;margin:0}
+.catalogBar input{margin:0}
+.slotItem .item{padding:10px;overflow:hidden}
+.slotItem .item h3{line-height:1.22;margin:6px 0 10px}
+.slotItem .price{margin-top:auto}
+.slotItem .item small{font-size:12px;overflow-wrap:anywhere}
+.slotItem .artbox{margin-bottom:8px}
+#layers,.strip,.scroller{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:3px 1px;gap:6px}
+#layers button,.strip button,.scroller button{flex:none}
+.mapBar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mapBar h2{margin:0}
+.viewport{background:#182337}
+#spotlist .spot{padding:12px 3px}
+#trays{margin:0}
+#labresult{font-size:15px}
+.follow{display:flex;gap:8px;align-items:center}
+.follow button{min-height:42px;min-width:40px}
+@media(hover:hover){.launch .tile:hover img{transform:scale(1.05)}button:hover:not(:disabled){box-shadow:inset 0 0 0 1px #bdfc5860}}
+@media(max-width:650px){
+ .dash{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+ .dash button{min-height:46px}.dash #wipeBox{grid-column:1/-1}
+ .launch{margin:12px 0}.launch .tile span{font-size:15px}
+ .launch .tile{aspect-ratio:1.65}
+ .splash{padding:16px}.splash h1{font-size:32px}
+ .pill,.tools .pill{font-size:13px;padding:9px 12px}
+ .fields{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fields select{font-size:14px;padding:10px 5px}
+ nav button{min-height:46px;min-width:48px}
+ .counter button{min-width:36px}
+ .slotItem .item{padding:8px}
+ .strip .pill,#layers .pill{min-height:42px}
+ .datePair input{font-size:14px}
+ .catalogBar{margin:4px 0}
+}
+@media(max-width:360px){dialog form{padding-inline:12px}dialog form>.row:first-child{margin-inline:-12px;padding-inline:12px}.datePair{grid-template-columns:1fr}.launch .tile span{font-size:14px;right:7px}.mixrow .counter{width:119px}.presets .pill{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog form>button[type=submit]{position:sticky;bottom:0;z-index:3;box-shadow:0 12px 0 10px #202127,0 -6px 12px #202127af}
+dialog form{padding-bottom:10px}
+dialog form:has(button[type=submit]){padding-bottom:12px}
+dialog{scroll-padding-top:70px;scroll-padding-bottom:72px}
+dialog form>.row:first-child h2{overflow-wrap:anywhere}
+dialog .closeBtn:focus:not(:focus-visible){outline:0}
+.when .presets .pill{font-size:13px}
+.when legend{font-weight:600}
+.when .datePair input{color-scheme:dark;min-height:46px}
+.num, .price,#wipe{font-variant-numeric:tabular-nums}
+#view .splash{background-color:#1d2332}
+.launch .tile{background:radial-gradient(ellipse at 75% 0,#373e53,#1a1b22)}
+.launch .tile:nth-child(3n+1){background:radial-gradient(ellipse at 80% 10%,#3d4c38,#151619)}
+.launch .tile:nth-child(3n+2){background:radial-gradient(ellipse at 80% 10%,#4a3850,#12121a)}
+.dash #wipeBox button{border:1px solid #bcf65d44}
+#view .splash input{border-radius:14px}
+#view .tile span:after{font-weight:500}
+.catalogBar .link:disabled{opacity:.42}
+#spotlist .line span{display:block;min-width:0}
+.mapBar .link{font-size:13px}
+.footTools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 15px}
+footer{text-align:center}
+.footTools button,.footTools a{font-size:13px}
+#view .topics button{border-color:#303440}
+#view .topics button:focus-visible{outline:2px solid var(--g)}
+@media(max-width:600px){.smallgrid .num{font-size:18px}.smallgrid .mini{padding:9px}.dash .btn{font-size:14px}.datePair input{font-size:16px;padding:8px 4px}}
+dialog form:has(.formBody){display:flex;flex-direction:column;max-height:calc(90dvh - 2px);padding-bottom:14px}
+dialog form:has(.formBody)>.row:first-child{margin-bottom:0;flex-shrink:0}
+dialog form:has(.formBody)>button[type=submit]{box-shadow:none;position:static;flex-shrink:0;margin-top:8px}
+.formBody{overflow:auto;overscroll-behavior:contain;margin:0 -12px;padding:4px 12px;scroll-padding-block:10px;min-height:0}
+.formBody>.mix{display:block}
+.formBody .counter{padding:1px}
+.formBody .counter input{min-height:38px}
+.formBody .mixrow{margin:4px 0}
+.formBody label.upOpt{min-height:40px}
+.formBody>.mini{margin:4px 0;padding:8px}
+.formBody input,.formBody select{margin-top:5px}
+.formBody .counter input{margin-top:0}
+.formBody label{margin-block:7px}
+.formBody .upOpt{margin:0}
+.formBody .slots{max-width:268px;margin:6px auto}
+#calc .row{margin:0}
+#calc small{font-size:12px}
+#calc .slots{display:none}
+#alertForm .presets{max-width:390px}
+.mixrow .counter button:disabled{opacity:.5}
+#view .fields .counter{margin-top:6px}
+#view .follow button{padding:4px}
+#view .follow{gap:4px}
+#view .follow .danger{font-size:21px}
+</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=11"></script>
+<header><button class="logo" onclick="go(0)">ROB<em>RUN</em> <small>APP</small></button><nav></nav><div class="row"><button aria-label="Напоминания" title="Напоминания" class="bell" onclick="go(8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M5 10a7 7 0 0114 0v5l2 3H3l2-3zM10 21h4"/></svg></button><button class="btn" onclick="go(1)">Журнал</button></div></header>
+<main><div id="view"></div><footer><div class="footTools"><button class="link" onclick="backup()">Копия данных</button><button class="link" onclick="credits()">Источники</button><a href="privacy.html">Приватность</a></div>Неофициальный помощник ROB RUN · <a href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">Telegram ↗</a></footer></main>
+<dialog id="modal"></dialog><div hidden id="msg" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),v=$('#view'),m=$('#modal'),key='robrun-v1',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=n=>Math.round(n).toLocaleString('ru'),cash=n=>'$ '+fmt(n),date=t=>new Date(t).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),paths=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M3 20V4M3 20H22M6 15L11 10 14 13 21 5','M12 22V12Q10 3 2 4Q2 14 12 12M12 16Q12 6 22 7Q22 17 12 16','M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21','M16 20V18Q16 14 9 14T2 18V20M9 10A4 4 0 1 1 9 2A4 4 0 1 1 9 10M17 3Q23 6 17 10M19 14Q23 15 22 20','M12 3V21M3 12H21','M5 12H20M14 6L20 12 14 18']
 paths[7]='M3 5L9 3 15 5 21 3V19L15 21 9 19 3 21ZM9 3V19M15 5V21'
@@ -45,6 +195,7 @@ try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
 function toast(s){$('#msg').textContent=s;$('#msg').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('#msg').hidden=true,3600)}
 function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Нет доступа к хранилищу. Скачай копию данных.')}m.close();render()}
 function go(i){
+if(m.open)m.close()
 page=i;if(i===2)pullCycles()
 let tab=['home','tracker',prod?'lab':'farm',['wiki','items','areas','gallery','favorites'][mode],'progress','cars','weapons','areas','alerts'][page]
 if(location.protocol==='https:'){
@@ -53,7 +204,7 @@ if(u.href!==location.href)history.pushState({tab},'',u)
 }
 render();scrollTo(0,0)}
 window.addEventListener('popstate',()=>{if(m.open)m.close();route();scrollTo(0,0)})
-function pop(title,html,fn,ok='Сохранить'){if(m.open)m.close();m.innerHTML='<form><div class="row"><h2>'+title+'</h2><button type="button" class="btn" onclick="m.close()">×</button></div>'+html+(fn?'<button class="btn primary">'+ok+'</button>':'')+'</form>';m.querySelector('form').onsubmit=e=>{e.preventDefault();fn?.(Object.fromEntries(new FormData(e.target)))};m.showModal()}
+function pop(title,html,fn,ok='Сохранить'){if(m.open)m.close();m.innerHTML='<form><div class="row"><h2>'+title+'</h2><button type="button" class="btn closeBtn" aria-label="Закрыть" onclick="m.close()">×</button></div>'+(fn?'<div class="formBody">'+html+'</div>':html)+(fn?'<button type="submit" class="btn primary">'+ok+'</button>':'')+'</form>';m.querySelector('form').onsubmit=e=>{e.preventDefault();if(!refreshDate())return;fn?.(Object.fromEntries(new FormData(e.target)))};m.showModal();m.scrollTop=0;setupCounters();updateBack()}
 const field=(name,label,x='',type='number',attr='')=>'<label>'+label+'<input required name="'+name+'" type="'+type+'" value="'+esc(x)+'" '+(type==='number'?'min="0" max="9999999999"':'maxlength="24" pattern=".*\\S.*"')+' '+attr+'></label>'
 const atlas=[['Лути-Бей','looty-bay-1320'],['Штат','map-1200'],['Центр сбыта','sales-center-still'],['Мотель Ленни','lennys-motel-still'],['Тюрьма','prison-still']]
 let mapId=0
@@ -64,19 +215,19 @@ const pointLayer=p=>p[6].length?'Здания':kinds[p[9]]||'Места'
 const isKey=x=>/ключ|карта/i.test(x[0])
 const norm=x=>x.toLowerCase().replaceAll('ё','е').replaceAll('лорейн','лорен')
 function matching(){
-return poi.map((p,i)=>i).filter(i=>{let p=poi[i];return p[0]===mapId&&(layer==='Все'||layer===pointLayer(p)||layer==='С ключами'&&p[5].some(isKey))&&norm([p[3],p[4],p[5],p[6]].flat(3).join(' ')).includes(norm(query.trim()))})}
-function mapGo(i){mapId=i;query='';layer=i?'Все':'Здания';zoom=1;limit=18;$('#atlas').innerHTML=maps();pins()}
+return poi.map((p,i)=>i).filter(i=>{let p=poi[i];return p[0]===mapId&&(layer==='Все'||layer===pointLayer(p)||layer==='С ключами'&&p[5].some(isKey))&&norm([p[3],p[4],...p[5].map(x=>x[0]),...p[6].map(x=>x[0]),findBush.includes(i)?'кусты растущий куст':''].join(' ')).includes(norm(mapQuery.trim()))})}
+function mapGo(i){mapId=i;mapQuery='';layer=i?'Все':'Здания';zoom=1;mapLimit=18;$('#atlas').innerHTML=maps();centerTabs();pins()}
 function maps(){
 let opts=[...new Set(poi.filter(p=>p[0]===mapId).map(pointLayer))]
 if(!mapId)opts.splice(1,0,'С ключами')
-return `<div class="tools">${atlas.map(([n],i)=>'<button class="pill '+(i===mapId?'on':'')+'" onclick="mapGo('+i+')">'+n+'</button>').join('')}</div>
-<input type="search" aria-label="Найти точку" placeholder="Место, ключ или лут…" value="${esc(query)}" oninput="query=this.value;limit=18;pins()">
-<div class="tools" id="layers">${['Все',...opts].map(n=>'<button class="pill '+(n===layer?'on':'')+'" onclick="layer=this.textContent;limit=18;pins()">'+n+'</button>').join('')}</div>
+return `<div class="tools scroller">${atlas.map(([n],i)=>'<button class="pill '+(i===mapId?'on':'')+'" onclick="mapGo('+i+')">'+n+'</button>').join('')}</div>
+<input type="search" aria-label="Найти точку" placeholder="Место, ключ или лут…" value="${esc(mapQuery)}" oninput="mapQuery=this.value;mapLimit=18;if(mapQuery.trim())layer='Все';pins();centerTabs()">
+<div class="tools" id="layers">${['Все',...opts].map(n=>'<button class="pill '+(n===layer?'on':'')+'" onclick="layer=this.textContent;mapLimit=18;pins()">'+n+'</button>').join('')}</div>
 <div class="viewport"><div class="plan" style="width:${zoom*100}%;aspect-ratio:${['1320/1020','1920/950','1','1','9/7'][mapId]}"><img src="${mapSrc(mapId)}" alt="${atlas[mapId][0]}" onload="pins()" onerror="this.parentNode.innerHTML='Карта недоступна. Выбери точку из списка.'"><div id="markers"></div></div></div>
-<div class="row"><small id="count"></small><div class="tools">${[1,2,3,5].map(x=>'<button class="pill '+(x===zoom?'on':'')+'" onclick="scalePlan('+x+')">'+x+'×</button>').join('')}</div></div>
-<small>Нажми на метку или выбери место в списке. Цифра на фиолетовой метке объединяет соседние точки.</small><small>Состав добычи может меняться после обновлений.</small><div id="spotlist"></div>`}
+<div class="row"><small aria-live="polite" id="count"></small><div class="tools">${[1,2,3,5].map(x=>'<button class="pill '+(x===zoom?'on':'')+'" onclick="scalePlan('+x+')">'+x+'×</button>').join('')}</div></div>
+<small>Число на метке показывает, сколько мест рядом.</small><div id="spotlist"></div>`}
 function scalePlan(n){let el=$('.viewport'),a=(el.scrollLeft+el.clientWidth/2)/zoom,b=(el.scrollTop+el.clientHeight/2)/zoom;zoom=n;$('.plan').style.width=n*100+'%';el.scrollLeft=a*n-el.clientWidth/2;el.scrollTop=b*n-el.clientHeight/2;el.nextElementSibling.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===n+'×'));pins()}
-function spotRows(ids){return ids.map(i=>'<button class="line spot" onclick="inspectSpot('+i+')"><span><b>'+esc(poi[i][3])+'</b><br><small>'+esc(poi[i][4])+'</small></span><small class="green">'+(poi[i][5].some(isKey)?'Ключи ':'')+'↗</small></button>').join('')}
+function spotRows(ids){return ids.map(i=>'<button class="line spot" onclick="inspectSpot('+i+')"><span><b>'+esc(poi[i][3])+'</b><br><small>'+esc(poi[i][4])+'</small></span><small class="green">'+(poi[i][5].some(isKey)?'Ключи ':'')+'→</small></button>').join('')}
 function cluster(ids){pop('Выбери точку',spotRows(ids).replaceAll('<button ','<button type="button" '))}
 function pins(){
 let plan=$('.plan');if(!plan)return
@@ -86,7 +237,7 @@ for(let i of ids){let [,x,y]=poi[i],a=Math.max(16,Math.min(w-16,x*w/100)),b=Math
 if(near)near.ids.push(i);else groups.push({a,b,ids:[i]})}
 if($('#markers'))$('#markers').innerHTML=groups.map(({a,b,ids})=>{let i=ids[0],p=poi[i],multi=ids.length>1,txt=multi?ids.length:p[5].some(isKey)?'◆':p[6].length?'★':p[9]==='atm'?'$':'•',t=esc(ids.map(j=>poi[j][3]).join(', '));return '<button class="pin '+(multi?'multi':p[6].length?'building':'')+'" style="left:'+a+'px;top:'+b+'px" title="'+t+'" aria-label="'+t+'" onclick="'+(multi?'cluster(['+ids+'])':'inspectSpot('+i+')')+'">'+txt+'</button>'}).join('')
 $('#count').textContent='Точек: '+ids.length
-$('#spotlist').innerHTML=spotRows(ids.slice(0,limit))+(ids.length>limit?'<button class="btn" onclick="limit+=18;pins()">Ещё точки ↓</button>':!ids.length?'<p>Совпадений нет. Измени запрос или слой.</p>':'')
+$('#spotlist').innerHTML=spotRows(ids.slice(0,mapLimit))+(ids.length>mapLimit?'<button class="btn" onclick="mapLimit+=18;pins()">Ещё точки ↓</button>':!ids.length?'<p>Совпадений нет. Измени запрос или слой.</p>':'')
 }
 function inspectSpot(i){
 if(m.open)m.close()
@@ -102,16 +253,16 @@ function picture(url,r,n){
 let id=url,color=({'Необычный':'#adf974','Эпический':'#cfa2ff','Легендарный':'#ffce67','Экзотический':'#ff8681'})[r]||'#98b7d4'
 return '<div class="artbox" style="--tint:'+color+'">'+thumb(id)+'</div>'
 }
-let mode=0,query='',group='',rare='',order='',limit=18,shot=5
+let mapQuery='',mapLimit=18;let mode=0,query='',group='',rare='',order='',limit=18,shot=5
 const names=['Гайды','Предметы','Карты','Галерея','★ Избранное'],credit='Справочник ROBRUN',steamLink='Кадры игры © Kefir'
-function openWiki(i){if(i===0){cat='Все';filter=''}layer=mapId?'Все':'Здания';mode=i;query=group=rare=order='';limit=18;go(i===2?7:3)}
+function openWiki(i){if(i===0){cat='Все';filter=''}if(i===2){layer=mapId?'Все':'Здания';mapQuery='';mapLimit=18;zoom=1}else if(i===1){query=group=rare=order='';limit=18}mode=i;go(i===2?7:3)}
 function photo(i){if(m.open)m.close();m.className='viewer';m.onclose=()=>{m.className='';m.onclose=null};pop(shots[i][0],'<img style="width:100%" src="'+shots[i][2]+'"><div class="row"><button type="button" class="btn" onclick="photo('+((i+9)%10)+')">←</button>'+steamLink+'<button type="button" class="btn" onclick="photo('+((i+1)%10)+')">→</button></div>')}
 function options(arr,label,value){return '<option value="">'+label+'</option>'+[...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')).map(x=>'<option '+(value===x?'selected':'')+'>'+esc(x)+'</option>').join('')}
 const bushID='cargo_bush_growing_1',ripeID='cargo_bush_mature_1',bagID='bush_drugs_1'
 const findBush=[8,18,9,17,25,26,6],vans=[2,3,4,5]
 const plants=[['Необычный',4000],['Эпический',6000],['Легендарный',8000]]
 function mapFocus(i){
- m.close();mapId=poi[i][0];layer='Все';query=poi[i][3];zoom=1;limit=18;go(7)
+ m.close();mapId=poi[i][0];layer='Все';mapQuery=poi[i][3];zoom=1;mapLimit=18;go(7)
 }
 function mapRows(ids){return ids.map(i=>`<button type="button" class="line spot" onclick="mapFocus(${i})"><span>${esc(poi[i][3])}</span><b>Карта →</b></button>`).join('')}
 function plantGuide(){
@@ -152,13 +303,14 @@ function handbook(k){
 function topics(){return `<div class="topics">${[['farm',bushID,'Кусты'],['cargo','cargo_box','Грузы'],['sales','cash_1','Сбыт'],['solo','backpack_2','Соло']].map(([k,id,t])=>`<button type="button" onclick="handbook('${k}')">${thumb(id)}${t}</button>`).join('')}</div>`}
 
 function wiki(){let g=mode===1
-return '<div class="row"><h1>Справочник</h1></div><div class="tools"><button class="pill" onclick="go(6)">Оружие</button><button class="pill" onclick="go(5)">Транспорт</button>'+names.map((n,i)=>i===2||i===3?'':'<button class="pill '+(i===mode?'on':'')+'" onclick="openWiki('+i+')">'+n+'</button>').join('')+'</div>'+
-(mode!==4?topics():'')+(mode===4?collection():!mode?guides():mode===3?'<p>'+steamLink+'</p><div class="grid">'+shots.map(([name,url],i)=>'<button class="tile" onclick="photo('+i+')"><img loading="lazy" src="'+url+'" alt=""><span>'+name+' ↗</span></button>').join('')+'</div>':
-(g?'':'<section id="atlas">'+maps()+'</section>')+'<input type="search" value="'+esc(query)+'" placeholder="'+(g?'Найти предмет':'Район или здание')+'" oninput="query=this.value;refind()"><div class="fields"><select aria-label="Раздел" onchange="group=this.value;refind()">'+options(g?goods.map(x=>x[2]):areas.map(x=>x[1]),g?'Все категории':'Все районы',group)+'</select>'+(g?'<select aria-label="Редкость" onchange="rare=this.value;refind()">'+options(goods.map(x=>x[3]),'Любая редкость',rare)+'</select>':'')+'</div>'+(g?'<label><input type="checkbox" '+(order?'checked':'')+' onchange="order=this.checked;refind()"> Сначала дорогие</label>':'')+'<section id="results">'+results()+'</section>')}
+return '<div class="row"><h1>Справочник</h1></div><div class="tools scroller">'+names.map((n,i)=>i===2||i===3?'':'<button class="pill '+(i===mode?'on':'')+'" onclick="openWiki('+i+')">'+n+'</button>').join('')+'<button class="pill" onclick="go(5)">Транспорт</button><button class="pill" onclick="go(6)">Оружие</button></div>'+
+(!mode?topics():'')+(mode===4?collection():!mode?guides():mode===3?'<p>'+steamLink+'</p><div class="grid">'+shots.map(([name,url],i)=>'<button class="tile" onclick="photo('+i+')"><img loading="lazy" src="'+url+'" alt=""><span>'+name+' ↗</span></button>').join('')+'</div>':
+(g?'':'<section id="atlas">'+maps()+'</section>')+'<input type="search" aria-label="Поиск предметов" value="'+esc(query)+'" placeholder="'+(g?'Найти предмет':'Район или здание')+'" oninput="query=this.value;refind()"><div class="fields"><select aria-label="Раздел" onchange="group=this.value;refind()">'+options(g?goods.map(x=>x[2]):areas.map(x=>x[1]),g?'Все категории':'Все районы',group)+'</select>'+(g?'<select aria-label="Редкость" onchange="rare=this.value;refind()">'+options(goods.map(x=>x[3]),'Любая редкость',rare)+'</select>':'')+'</div>'+(g?'<div class="catalogBar"><label><input type="checkbox" '+(order?'checked':'')+' onchange="order=this.checked;refind()"> Сначала дорогие</label><button class="link" onclick="clearItems()">Сбросить</button></div>':'')+'<section id="results">'+results()+'</section>')}
 function refind(reset=true){if(reset)limit=18;$('#results').innerHTML=results()}
 function results(){let g=mode===1,normalize=x=>x.toLowerCase().replaceAll('ё','е'),a=(g?goods:areas).filter(x=>(!group||group===x[g?2:1])&&(!g||!rare||rare===x[3])&&normalize(x[0]+' '+x[1]).includes(normalize(query.trim())))
-if(g&&order)a.sort((x,y)=>(y[5]??-1)-(x[5]??-1))
-return '<p>Найдено: '+a.length+(g?'':' · Точек: '+a.reduce((s,x)=>s+x[2],0))+'</p><div class="results">'+a.slice(0,limit).map(([n,e,c,r,l,h,u])=>g?'<div class="slotItem"><button class="item" data-id="'+esc(u)+'" onclick="detail(this.dataset.id)">'+picture(u,r,n)+'<small>'+esc(c==='Предметы с накоплением'?'Предметы с накоплением':c)+' · '+esc(r||'—')+'</small><h3>'+esc(n)+'</h3><div class="price">'+(l===null?'—':cash(l)+(h!==null&&h!==l?' – '+fmt(h):''))+'</div></button>'+heart(u)+'</div>':'<div class="item">'+locationArt(n,e)+'<small>'+esc(e)+'</small><h3>'+esc(n)+'</h3><div class="price">Точек: '+c+'</div></div>').join('')+'</div>'+(a.length>limit?'<button class="btn" onclick="limit+=18;refind(false)">Показать ещё ↓</button>':'')}
+if(g&&order)a.sort((x,y)=>(y[5]??y[4]??-1)-(x[5]??x[4]??-1))
+if(!a.length)return '<div class="card"><h3>Ничего не найдено</h3><button class="btn" onclick="clearItems()">Показать все предметы</button></div>'
+return '<small>Найдено · '+a.length+(g?'':' · Точек: '+a.reduce((s,x)=>s+x[2],0))+'</small><div class="results">'+a.slice(0,limit).map(([n,e,c,r,l,h,u])=>g?'<div class="slotItem"><button class="item" data-id="'+esc(u)+'" onclick="detail(this.dataset.id)">'+picture(u,r,n)+'<small>'+esc(c)+(r?' · '+esc(r):'')+'</small><h3>'+esc(n)+'</h3><div class="price">'+(l===null?'Подробнее':cash(l)+(h!==null&&h!==l?' – '+fmt(h):''))+'</div></button>'+heart(u)+'</div>':'<div class="item">'+locationArt(n,e)+'<small>'+esc(e)+'</small><h3>'+esc(n)+'</h3><div class="price">Точек: '+c+'</div></div>').join('')+'</div>'+(a.length>limit?'<button class="btn" onclick="limit+=18;refind(false)">Показать ещё ↓</button>':'')}
 let snap,series=[],lastFetch=0,pending=false
 async function online(){
 if(!$('#live'))return
@@ -173,7 +325,7 @@ if(!pending&&Date.now()-lastFetch>300000){
 }
 if(!$('#live')||pending)return
 let data='<small>ROB RUN Status · CC BY 4.0</small>'
-if(!snap){$('#live').innerHTML='Онлайн Steam временно недоступен · '+data+' <button class="link" onclick="lastFetch=0;online()">Повторить</button>';return}
+if(!snap){$('#live').innerHTML='';return}
 let ys=series.map(x=>x[1]),lo=Math.min(...ys),hi=Math.max(...ys),pts=ys.map((y,i)=>[i*320/(ys.length-1||1),56-52*(y-lo)/(hi-lo||1)].join(',')).join(' ')
 let stale=snap.stale||Math.abs(Date.now()-Date.parse(snap.ts))>1200000
 $('#live').innerHTML='<div class="row"><div><small>STEAM / '+(stale?'АРХИВ':'В ИГРЕ')+'</small><div class="num">'+fmt(snap.players)+'</div></div><div><small>ПИК ЗА 24 Ч</small><div class="num green">'+(Number.isFinite(snap.peak24h)?fmt(snap.peak24h):'—')+'</div></div>'+(ys.length>1?'<svg class="wave" viewBox="0 0 320 60" role="img" aria-label="Онлайн Steam за сутки"><polygon points="0,60 '+pts+' 320,60" fill="#c4fc5015"/><polyline points="'+pts+'" fill="none" stroke="#c4fc50" stroke-width="2"/></svg>':'')+'</div><small>'+date(Date.parse(snap.ts))+' · </small>'+data
@@ -184,29 +336,110 @@ const week=7*24*60*60*1000
 function startWipe(){d.wipe=Date.now()+week;d.server='';save()}
 function wipeBlock(){
  if(!d.wipe||d.wipe<=Date.now())return '<button class="btn primary" onclick="startWipe()">Начать вайп</button>'
- return `<button class="btn" onclick="wipeForm()"><span>${esc(d.server||'Вайп')} · <b class="green" id="wipe">${wipeText()}</b><small style="display:block">До ${date(d.wipe)} · Изменить</small></span></button>`}
-function wipeForm(){
- pop('Настройки вайпа','<label>Сервер · по желанию<input name="server" maxlength="24" placeholder="Например, EU 145" value="'+esc(d.server||'')+'"></label><label>Окончание по местному времени<input type="datetime-local" name="due" required></label><p><small>Новый отсчёт длится 7 суток. Таймер не сбрасывает журнал и столы.</small></p><div class="tools"><button type="button" class="pill" onclick="m.close();remind()">Напоминания ↗</button><button type="button" class="pill" onclick="resetWipe()">Начать заново</button><button type="button" class="pill danger" onclick="delete d.wipe;delete d.server;save()">Убрать таймер</button></div>',a=>{if(a.due!==initial)d.wipe=+new Date(a.due);d.server=a.server.trim();save()})
- const local=t=>new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,16),input=m.querySelector('[name=due]'),initial=local(d.wipe)
- input.min=local(Date.now());input.value=initial
+ return `<button class="btn" onclick="wipeForm()"><span>${esc(d.server||'Вайп')} · <b class="green" id="wipe">${wipeText()}</b><small style="display:block">До ${date(d.wipe)} · Настроить</small></span></button>`}
+function localMinute(value){
+ const t=new Date(value)
+ return new Date(+t-t.getTimezoneOffset()*60000).toISOString().slice(0,16)
 }
-function resetWipe(){d.server=m.querySelector('[name=server]').value.trim();d.wipe=Date.now()+week;save()}
+function datePanel(name){
+ const future=name==='due'
+ return `<fieldset class="when"><legend>${future?'Окончание вайпа':'Конец игры'} · местное время</legend>
+ <div class="datePair"><input aria-label="Дата" required type="date" oninput="refreshDate()"><input aria-label="Время" required type="time" oninput="refreshDate()"></div>
+ <input type="hidden" name="${name}">
+ <div class="presets">${(future?[[24,'Сутки'],[72,'3 дня'],[168,'7 дней']]:[[0,'Сейчас'],[-1,'Час назад'],[-24,'Вчера']]).map(([h,t])=>`<button class="pill" type="button" onclick="fillDate(Date.now()+${h}*3600000)">${t}</button>`).join('')}</div>
+ <small role="status"></small></fieldset>`
+}
+function fillDate(t){
+ const panel=m.querySelector('.when'),[day,time,val]=panel.querySelectorAll('input')
+ day[val.name==='due'?'min':'max']=localMinute(Date.now()).slice(0,10)
+ ;[day.value,time.value]=localMinute(t).split('T')
+ refreshDate()
+}
+function refreshDate(){
+ const panel=m.querySelector('.when')
+ if(!panel)return true
+ const [day,time,val]=panel.querySelectorAll('input'),future=val.name==='due'
+ val.value=day.value+'T'+time.value
+ const t=+new Date(val.value)
+ const error=!Number.isFinite(t)||localMinute(t)!==val.value?'Проверь дату и время':future&&t<=Date.now()?'Выбери время в будущем':!future&&t>Date.now()?'Сессия ещё не закончилась':''
+ const hint=panel.querySelector('small')
+ hint.textContent=error||new Date(t).toLocaleString('ru-RU',{weekday:'short',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})
+ hint.classList.toggle('danger',!!error)
+ m.querySelector('button[type=submit]').disabled=!!error
+ return !error
+}
+function wipeForm(){
+ const initial=localMinute(d.wipe)
+ pop('Настройки вайпа',`<label>Сервер · по желанию<input name="server" maxlength="24" placeholder="Например, EU 145" value="${esc(d.server||'')}"></label>${datePanel('due')}<button type="button" class="link danger" onclick="clearWipe()">Убрать таймер</button>`,a=>{
+ if(a.due!==initial)d.wipe=+new Date(a.due)
+ d.server=a.server.trim();save()
+ })
+ fillDate(d.wipe)
+}
+function clearWipe(){
+ pop('Убрать таймер вайпа?','<p>Столы и записи в журнале сохранятся. Напоминания в Telegram можно отменить отдельно.</p>',()=>{delete d.wipe;delete d.server;save()},'Убрать')
+}
+function counter(input){
+ if(!input||input.closest('.counter'))return
+ const box=document.createElement('div')
+ box.className='counter';input.before(box);box.append(input)
+ input.inputMode='numeric'
+ for(const k of [-1,1]){
+ const btn=document.createElement('button')
+ btn.type='button';btn.textContent=k<0?'−':'+'
+ btn.setAttribute('aria-label',(k<0?'Уменьшить ':'Увеличить ')+(box.closest('label')?.firstChild?.textContent||'количество'))
+ btn.onclick=()=>{if(k<0)input.stepDown();else input.stepUp();input.dispatchEvent(new Event('input',{bubbles:true}))}
+ if(k<0)box.prepend(btn);else box.append(btn)
+ }
+}
+function setupCounters(){
+ const f=m.querySelector('form')
+ for(const inp of f.querySelectorAll('input[type=number]'))inp.inputMode='numeric'
+ if(f.elements.c0){
+ const holder=f.elements.c0.closest('.smallgrid')
+ holder.className='mix'
+ for(let j=0;j<3;j++){
+ const el=f.elements['c'+j];el.max=6
+ const label=el.closest('label')
+ label.className='mixrow color'+j
+ label.prepend(Object.assign(document.createElement('i'),{className:'dot'}))
+ counter(el)
+ }
+ const tools=document.createElement('div')
+ tools.className='presets'
+ tools.innerHTML='<button type="button" class="pill" onclick="plantMix(0)">6 зелёных</button><button type="button" class="pill" onclick="plantMix(1)">6 фиолетовых</button><button type="button" class="pill" onclick="plantMix(2)">6 золотых</button>'
+ holder.after(tools)
+ }
+ for(const i of f.querySelectorAll('[name=k],[name=loss]'))counter(i)
+}
+function plantMix(j){
+ const f=m.querySelector('form')
+ for(let i=0;i<3;i++)f.elements['c'+i].value=i===j?6:0
+ f.oninput()
+}
+function clearItems(){
+ query=group=rare=order='';limit=18;render()
+}
+function clearMap(){
+ mapQuery='';layer='Все';zoom=1;mapLimit=18;$('#atlas').innerHTML=maps();centerTabs();pins()
+}
 function wipeText(){let n=Math.ceil((d.wipe-Date.now())/60000);return !d.wipe?'Укажи дату вайпа своего штата':n<=0?'Срок истёк · обнови дату':Math.floor(n/1440)+' д '+Math.floor(n%1440/60)+' ч '+n%60+' мин'}
 function stats(logs){return logs.reduce((a,l)=>({net:a.net+l.inc-l.cost,k:a.k+l.k,loss:a.loss+l.loss,min:a.min+l.min}),{net:0,k:0,loss:0,min:0})}
 const kd=s=>s.loss?(s.k/s.loss).toFixed(2):s.k?'∞':'—'
-function session(i=-1){let l=d.logs[i]||{};pop(i<0?'Новая сессия':'Изменить сессию',`<p>Введи итоги одной игры вручную. Суммы в игровых долларах.</p><div class="fields">${field('inc','Получено, $',l.inc)}${field('cost','Расходы, $',l.cost??0)}${field('k','Устранения',l.k??0)}${field('loss','Смерти',l.loss??0)}</div>${field('min','Длительность, мин',l.min??60)}<label>Сервер / заметка<input name="note" maxlength="70" value="${esc(l.note||'')}"></label><label>Конец сессии<input required type="datetime-local" name="time"></label>`,a=>{let entry={inc:+a.inc,cost:+a.cost,k:+a.k,loss:+a.loss,min:+a.min,note:a.note,time:+new Date(a.time)};if(i<0)d.logs.push(entry);else d.logs[i]=entry;d.logs.sort((a,b)=>b.time-a.time);page=1;save();go(1)});let t=new Date(l.time||Date.now());m.querySelector('[name=time]').value=new Date(+t-t.getTimezoneOffset()*60000).toISOString().slice(0,16);m.querySelector('[name=min]').min=1}
+function session(i=-1){let l=d.logs[i]||{};pop(i<0?'Новая сессия':'Изменить сессию',`<div class="fields">${field('inc','Получено, $',l.inc)}${field('cost','Расходы, $',l.cost??0)}${field('k','Устранения',l.k??0)}${field('loss','Смерти',l.loss??0)}</div>${field('min','Длительность, мин',l.min??60)}<label>Сервер / заметка<input name="note" maxlength="70" value="${esc(l.note||'')}"></label>${datePanel('time')}`,a=>{let entry={inc:+a.inc,cost:+a.cost,k:+a.k,loss:+a.loss,min:+a.min,note:a.note,time:+new Date(a.time)};if(i<0)d.logs.push(entry);else d.logs[i]=entry;d.logs.sort((a,b)=>b.time-a.time);page=1;save();go(1)});fillDate(l.time||Date.now());m.querySelector('[name=min]').min=1}
 function removeItem(k,i){pop('Удалить запись?','<p>Действие нельзя отменить.</p>',()=>{if(k==='tables')unlink(d[k][i]);d[k].splice(i,1);save()},'Удалить')}
 function tracker(){if(!d.logs.length)return '<div class="card"><h2>Журнал сессий</h2><p>Запиши выручку, расходы и время игры, чтобы сравнить доход в час и K/D.</p><button class="btn primary" onclick="session()">+ Первая сессия</button></div>';let logs=d.logs.filter(l=>!period||l.time>=Date.now()-period*864e5),s=stats(logs),a=[0];for(let l of logs.slice().reverse())a.push(a.at(-1)+l.inc-l.cost)
 let lo=Math.min(...a),hi=Math.max(...a),pts=a.map((x,i)=>[i*500/(a.length-1||1),94-(x-lo)*87/(hi-lo||1)].join(',')).join(' ')
-return `<div class="row"><h1>Rob <em>Tracker</em></h1><button class="btn primary" onclick="session()">+ Сессия</button></div><p>Результаты за выбранный период</p><div id="live" class="card"></div><div class="tools">${[0,7,30].map((x,i)=>'<button class="pill '+(period===x?'on':'')+'" onclick="period='+x+';render()">'+['Всё время','7 дней','30 дней'][i]+'</button>').join('')}</div>
+return `<div class="row"><h1>Журнал</h1><button class="btn primary" onclick="session()">+ Сессия</button></div><p>Доход за вычетом расходов</p><div class="tools">${[0,7,30].map((x,i)=>'<button class="pill '+(period===x?'on':'')+'" onclick="period='+x+';render()">'+['Всё время','7 дней','30 дней'][i]+'</button>').join('')}</div>
 <div class="card">${tag(1,'Чистый доход · '+logs.length+' сесс.')}<div class="num">${cash(s.net)}</div>${logs.length?`<svg class="chart" viewBox="0 0 500 100" preserveAspectRatio="none"><polygon points="0,100 ${pts} 500,100" fill="#c4fc5014"/><polyline fill="none" stroke="#c4fc50" vector-effect="non-scaling-stroke" stroke-width="3" points="${pts}"/></svg><small>Накопительный итог по сессиям · от ${cash(lo)} до ${cash(hi)}</small>`:'<p>График появится после первой записи за этот период.</p>'}
 <div class="smallgrid">${[['$/час',s.min?fmt(s.net*60/s.min):'—'],['K/D',kd(s)],['Минуты',fmt(s.min)]].map(([n,x])=>'<div class="mini"><small>'+n+'</small><div class="num" style="overflow-wrap:anywhere">'+x+'</div></div>').join('')}</div><small>Устранения / смерти · ${s.k} / ${s.loss}</small></div>
-<div class="row"><h2>История</h2><button class="link" onclick="share()">Поделиться итогом ↗</button></div>${logs.map((l,i)=>`<div class="line"><div><b>${cash(l.inc-l.cost)}</b> · ${l.min} мин · ${l.k}/${l.loss}<br><small>${date(l.time)} · ${esc(l.note)}</small></div><div><button onclick="session(${i})">Править</button> <button class="danger" aria-label="Удалить" onclick="removeItem('logs',${i})">×</button></div></div>`).join('')||'<p>Пока нет записей.</p>'}`}
+<div class="row"><h2>История</h2><button class="link" onclick="share()">Поделиться итогом ↗</button></div>${logs.map((l,i)=>`<div class="line"><div><b>${cash(l.inc-l.cost)}</b> · ${l.min} мин · ${l.k}/${l.loss}<br><small>${date(l.time)}${l.note?' · '+esc(l.note):''}</small></div><div class="follow"><button onclick="session(${d.logs.indexOf(l)})">Править</button> <button class="danger" aria-label="Удалить" onclick="removeItem('logs',${d.logs.indexOf(l)})">×</button></div></div>`).join('')||'<p>Пока нет записей.</p>'}`}
 function share(){let s=stats(d.logs.filter(l=>!period||l.time>=Date.now()-period*864e5));let t='ROB Tracker · '+(period?period+' дн.':'всё время')+' | Итог: '+cash(s.net)+' | K/D: '+kd(s)+' | '+s.min+' мин.';pop('Итог периода','<p>'+esc(t)+'</p><a class="btn primary" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Ft.me%2Frobrunapp_bot&text='+encodeURIComponent(t)+'">Выбрать чат Telegram ↗</a>')}
 const upgrades=['Вентилятор +12%','Насос +14%','УФ-лампа +24%'],duration=bits=>Math.round(3600/(1+[.12,.14,.24].reduce((s,x,i)=>s+(bits>>i&1?x:0),0))),clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
-function table(i=-1){if(i<0&&d.tables.length>=6)return;let t=d.tables[i]||{name:'Стол '+(d.tables.length+1),bits:0,counts:[6,0,0]};pop(i<0?'Новый стол':'Настройка стола',field('name','Название',t.name,'text')+'<div class="smallgrid">'+['Зелёные','Фиолет.','Золотые'].map((x,j)=>field('c'+j,x,t.counts[j],'number','step="1"')).join('')+'</div>'+upgrades.map((x,j)=>'<label class="upOpt">'+thumb(['fan_1','water_pump_2','uv_lamp_3'][j])+'<input type="checkbox" name="b'+j+'" '+(t.bits>>j&1?'checked':'')+'> '+x+'</label>').join('')+field('ago','Минут с последнего сбора',i<0?0:Math.min(60,Math.floor((Date.now()-t.start)/6e4)))+'<div class="mini" id="calc"></div>',a=>{let x=preview(a);if(!x)return;let start=Date.now()-a.ago*6e4;if(i>=0&&a.ago===m.querySelector('[name=ago]').defaultValue)start=t.start;let updated={...x,start,end:start+x.sec*1000,uid:t.uid||'crop:'+crypto.randomUUID(),linked:!!t.linked};d.tables[i<0?d.tables.length:i]=updated;save();if(t.linked&&tg?.initData){if(updated.end>Date.now())scheduleTable(updated,Math.ceil(t.end/1000));else unlink(t)}},'Применить')
-function preview(a){let bits=0,counts=[];for(let j=0;j<3;j++){if(a['b'+j])bits+=1<<j;counts.push(+a['c'+j])}let count=counts.reduce((s,x)=>s+x),sec=duration(bits),base=counts.reduce((s,x,j)=>s+x*(4000+j*2000),0);let valid=count>=1&&count<=6&&counts.every(n=>Number.isInteger(n)&&n>=0);$('#calc').innerHTML=slots(counts)+(valid?'Цикл '+clock(sec)+' · '+cash(base*2)+' – '+cash(base*4)+' за сбор':'Нужно от 1 до 6 кустов на стол.');m.querySelector('.primary').disabled=!valid;if(valid)return {name:a.name.trim(),bits,counts,base,sec}}
-let f=m.querySelector('form');f.oninput=()=>preview(Object.fromEntries(new FormData(f)));f.oninput()}
+const cycleLabel=sec=>Math.floor(sec/60)+' мин'+(sec%60?' '+sec%60+' с':'')
+function table(i=-1){if(i<0&&d.tables.length>=6)return;let t=d.tables[i]||{name:'Стол '+(d.tables.length+1),bits:0,counts:[6,0,0]};pop(i<0?'Новый стол':'Настройка стола',field('name','Название',t.name,'text')+'<div class="smallgrid">'+['Зелёные','Фиолетовые','Золотые'].map((x,j)=>field('c'+j,x,t.counts[j],'number','step="1"')).join('')+'</div>'+upgrades.map((x,j)=>'<label class="upOpt">'+thumb(['fan_1','water_pump_2','uv_lamp_3'][j])+'<input type="checkbox" name="b'+j+'" '+(t.bits>>j&1?'checked':'')+'> '+x+'</label>').join('')+field('ago','Минут с посадки или сбора',i<0?0:Math.min(60,Math.floor((Date.now()-t.start)/6e4)))+'<div class="mini" id="calc" aria-live="polite"></div>',a=>{let x=preview(a);if(!x)return;let start=Date.now()-a.ago*6e4;if(i>=0&&a.ago===m.querySelector('[name=ago]').defaultValue)start=t.start;let updated={...x,start,end:start+x.sec*1000,uid:t.uid||'crop:'+crypto.randomUUID(),linked:!!t.linked};d.tables[i<0?d.tables.length:i]=updated;save();if(t.linked&&tg?.initData){if(updated.end>Date.now())scheduleTable(updated,Math.ceil(t.end/1000));else unlink(t)}},'Применить')
+function preview(a){let bits=0,counts=[];for(let j=0;j<3;j++){if(a['b'+j])bits+=1<<j;counts.push(+a['c'+j])}let count=counts.reduce((s,x)=>s+x);m.querySelectorAll('.mixrow .counter').forEach((el,j)=>{el.firstElementChild.disabled=counts[j]<=0;el.lastElementChild.disabled=count>=6});let sec=duration(bits),base=counts.reduce((s,x,j)=>s+x*(4000+j*2000),0);let valid=count>=1&&count<=6&&counts.every(n=>Number.isInteger(n)&&n>=0);$('#calc').innerHTML=slots(counts)+(valid?cycleLabel(sec)+' · '+cash(base*2)+' – '+cash(base*4):'Нужно от 1 до 6 кустов на стол.');m.querySelector('.primary').disabled=!valid;if(valid)return {name:a.name.trim(),bits,counts,base,sec}}
+let f=m.querySelector('form');f.elements.ago.max=60;f.oninput=()=>preview(Object.fromEntries(new FormData(f)));f.oninput()}
 function stampTables(){
  let seen=new Set(),changed=false
  for(const t of d.tables){
@@ -262,7 +495,7 @@ async function scheduleTable(t,previous){
  if(r&&r.due*1000>Date.now()){t.end=r.due*1000;t.start=t.end-t.sec*1000;t.failed=false;t.linked=true}}catch{}
  }
  toast(t.failed?warnCycle(err):'Таймер уже обновлён в Telegram')
- }finally{delete t.sending;storeCycles();if(page===2&&!m.open)render();if(page===8)syncAlerts()}
+ }finally{delete t.sending;storeCycles();if(page===2&&!m.open)render();if($('#trays'))counter($('#trays'));if(page===8)syncAlerts()}
 }
 function harvest(i){
  const t=d.tables[i];if(!t||t.end>Date.now()||t.sending)return
@@ -281,16 +514,16 @@ function tick(){if($("#wipe")){if(d.wipe<=Date.now())$("#wipeBox").innerHTML=wip
 setInterval(tick,1000)
 function farm(){if(!d.tables.length)return crops();let hourly=d.tables.reduce((s,t)=>s+t.base*3*3600/t.sec,0)
 return `<div class="row"><h1>Моя <em>ферма</em></h1>${d.tables.length<6?'<button class="btn primary" onclick="table()">+ Стол</button>':''}</div>${topics()}<details><summary>Цикл, улучшения и цены</summary>${articles([0,1,2,12])}</details>
-<div class="card">${tag(2,'Средняя выручка при сборе без задержек')}<div class="num">${cash(hourly)} / ч</div><small>Оценка по 3 пакета с куста без бонусов и расходов. Фактический результат можно внести в журнал.</small></div><div class="grid">${d.tables.map((t,i)=>`<div class="card" data-table="${i}"><div class="row"><b>${esc(t.name)}</b><button class="link" onclick="table(${i})">Настроить</button></div><div class="num" data-end="${t.end}"></div><progress max="1"></progress><p>Сбор · ${date(t.end)}<br>${cash(t.base*2)} – ${cash(t.base*4)}</p>${t.oldMix?'<p>Прежний состав '+esc(String(t.oldMix))+' превышал лимит. Убран один куст низшей редкости. Проверь состав в настройках стола.</p>':''}${slots(t.counts)}<small>${t.counts.join(' / ')} · зелёные / фиолетовые / золотые<br>${upgrades.filter((x,j)=>t.bits>>j&1).join(', ')||'Без улучшений'}</small><div class="tools"><button class="btn primary collect" onclick="harvest(${i})">Собрал</button>${t.failed&&t.end>Date.now()?'<button class="link" onclick="scheduleTable(d.tables['+i+'])">Повторить отправку</button>':''}<button class="link danger" onclick="removeItem('tables',${i})">Удалить</button></div></div>`).join('')||'<div class="card"><h3>Первый стол</h3><p>Укажи редкость кустов, улучшения и сколько минут прошло с посадки.</p><button class="link" onclick="table()">Настроить таймер →</button></div>'}</div>${d.tables.length?'<button class="btn" onclick="remind()">Напоминания в Telegram ↗</button>':''}<p><small>После сбора в игре нажми «Собрал». В Mini App следующий таймер автоматически отправится в бот. Созревший стол ждёт сбора. </small></p>`}
+<div class="card">${tag(2,'Средняя выручка при сборе без задержек')}<div class="num">${cash(hourly)} / ч</div><small>По 3 пакета с куста, до бонусов и расходов.</small></div><div class="grid">${d.tables.map((t,i)=>`<div class="card" data-table="${i}"><div class="row"><b>${esc(t.name)}</b><button class="link" onclick="table(${i})">Настроить</button></div><div class="num" data-end="${t.end}"></div><progress max="1"></progress><p>Сбор · ${date(t.end)}<br>${cash(t.base*2)} – ${cash(t.base*4)}</p>${t.oldMix?'<p>Прежний состав '+esc(String(t.oldMix))+' превышал лимит. Убран один куст низшей редкости. Проверь состав в настройках стола.</p>':''}${slots(t.counts)}<small>${t.counts.join(' / ')} · зелёные / фиолетовые / золотые<br>${upgrades.filter((x,j)=>t.bits>>j&1).join(', ')||'Без улучшений'}</small><div class="tools"><button class="btn primary collect" onclick="harvest(${i})">Собрал</button>${t.failed&&t.end>Date.now()?'<button class="link" onclick="scheduleTable(d.tables['+i+'])">Повторить отправку</button>':''}<button class="link danger" onclick="removeItem('tables',${i})">Удалить</button></div></div>`).join('')||'<div class="card"><h3>Первый стол</h3><p>Укажи редкость кустов, улучшения и сколько минут прошло с посадки.</p><button class="link" onclick="table()">Настроить таймер →</button></div>'}</div>${d.tables.length?'<button class="btn" onclick="remind()">Напоминания в Telegram ↗</button>':''}<p><small>Нажми «Собрал» после сбора в игре. В Telegram бот напомнит о следующем. </small></p>`}
 const service='https://robrun-reminders.realfactchecknews.workers.dev',tg=window.Telegram?.WebApp
 let refreshing=false
 function alertPanel(){
  let auth=tg?.initData
- return '<div class="row"><h2>Напоминания</h2><a class="link" href="https://t.me/robrunapp_bot?start=alerts" target="_blank" rel="noopener">В бот ↗</a></div>'+
+ return '<div class="row"><h2>Напоминания</h2></div>'+
  (!auth?'<div class="card"><h3>Открой приложение из чата Telegram</h3><p>Напиши /start и нажми кнопку под сообщением. В обычном браузере таймеры остаются на устройстве.</p><a class="btn primary" href="https://t.me/robrunapp_bot?start=alerts" target="_blank" rel="noopener">Открыть @robrunapp_bot</a></div>':
  `<div class="card"><div class="row"><h3>В Telegram</h3><button class="link" onclick="syncAlerts()">Обновить</button></div><div id="remote" aria-live="polite">Проверяю расписание…</div><small id="syncstate"></small></div>
- <div class="card" style="margin-top:14px"><h3>Новое напоминание</h3><form id="alertForm" onsubmit="event.preventDefault();newAlert(this)"><label>О чём напомнить<input required name="titleText" maxlength="48" placeholder="Например, собрать урожай"></label><label>Через сколько минут<input type="number" name="minutes" min="1" max="525600" value="40" required></label><button class="btn primary">Добавить в Telegram</button></form></div>
- <div id="localTimers"></div><p><small>В боте работают /timer 40 Стол 1, /timers и /stop. «Собрал» в боте или Mini App запускает новый цикл стола. Оповещение может прийти с задержкой около минуты.</small></p>`)
+ <div class="card" style="margin-top:14px"><h3>Новое напоминание</h3><form id="alertForm" onsubmit="event.preventDefault();newAlert(this)"><label>О чём напомнить<input required name="titleText" maxlength="48" placeholder="Например, собрать урожай"></label><label>Через сколько минут<input type="number" name="minutes" min="1" inputmode="numeric" max="525600" value="40" required></label><div class="presets">${[10,40,60,120].map(n=>`<button type="button" class="pill" onclick="this.form.elements.minutes.value=${n}">${n<60?n+' мин':n/60+' ч'}</button>`).join('')}</div><button class="btn primary">Добавить в Telegram</button></form></div>
+ <div id="localTimers"></div><p><small>«Собрал» в боте или Mini App запускает новый цикл стола. Оповещение может прийти с задержкой около минуты.</small></p>`)
 }
 function localOptions(rows){
  const timers=d.tables.map((t,i)=>[t.name,Math.ceil(t.end/1000),t.uid])
@@ -298,6 +531,7 @@ function localOptions(rows){
  const visible=timers.map(([label,due,k],i)=>{
  if(due*1000<=Date.now())return ''
  const exists=rows.find(x=>x.token===k)
+ if(exists&&Math.abs(exists.due-due)<=1&&exists.label===label)return ''
  return '<div class="line"><span>'+esc(label)+'<br><small>'+date(due*1000)+'</small></span><button class="btn" onclick="publishLocal('+i+')">'+(exists?'Обновить':'Напомнить')+'</button></div>'
  }).join('')
  $('#localTimers').innerHTML=visible?'<h2>Таймеры на устройстве</h2>'+visible:''
@@ -312,14 +546,15 @@ async function newAlert(form){
 }
 async function syncAlerts(args={action:'list'}){
  const remote=$('#remote')
- if(!remote||!tg?.initData||refreshing)return
+ if(!remote||!tg?.initData)return
+ if(refreshing){if(args.action!=='list')toast('Идёт обновление. Повтори через секунду.');return}
  refreshing=true
  try{
  const res=await fetch(service+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...args,auth:tg.initData}),signal:AbortSignal.timeout(9000),credentials:'omit'})
  if(!res.ok)throw Error(({401:'Открой приложение заново через меню бота.',422:'Проверь время и название. Лимит — 20 напоминаний.',503:'Бот пока не подключён.'})[res.status]||'Сервис временно недоступен.')
  const {rows}=await res.json();adopt(rows)
  if(!remote.isConnected)return
- remote.innerHTML=rows.map(r=>'<div class="line"><span><b>'+esc(r.label)+'</b><br><small>№'+r.id+' · '+date(r.due*1000)+'</small></span><button class="danger" onclick="syncAlerts({action:\'delete\',id:'+r.id+'})">Отменить</button></div>').join('')||'<p>Напоминаний пока нет.</p>'
+ remote.innerHTML=rows.map(r=>'<div class="line"><span><b>'+esc(r.label)+'</b><br><small>'+date(r.due*1000)+'</small></span><button class="danger" onclick="syncAlerts({action:\'delete\',id:'+r.id+'})">Отменить</button></div>').join('')||'<p>Напоминаний пока нет.</p>'
  $('#syncstate').textContent='Обновлено в '+new Date().toLocaleTimeString('ru')
  localOptions(rows)
  if(args.action!=='list')toast(args.action==='delete'?'Напоминание удалено':'Напоминание сохранено')
@@ -361,7 +596,7 @@ db.push(['Ферма','Кусты и урожай','Где найти куст, 
 function articles(ids){return ids.map(i=>{let [c,title,body,s]=db[i];return `<details><summary><span><small>${c}</small><br>${title}</span></summary><p>${body}</p>${db[i][4]?`<button class="btn primary" onclick="handbook('${db[i][4]}')">Подробнее →</button>`:''}<div class="tools"><button class="pill" onclick="star(${i},this)">${d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}</button>${c==='Ферма'?'<button class="pill" onclick="prod=0;go(2)">Таймеры →</button>':''}</div></details>`}).join('')||'<p>Ничего не найдено. Попробуй другую категорию.</p>'}
 function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else d.stars.push(i);try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить')}if(mode===4&&page===3)render();else el.textContent=d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}
 function wikiMatches(){return articles(db.map((_,i)=>i).filter(i=>(cat==='Все'||cat===db[i][0]||cat==='Избранное'&&d.stars.includes(i))&&db[i].join(' ').toLowerCase().replaceAll('ё','е').includes(filter.trim().toLowerCase().replaceAll('ё','е'))))}
-function guides(){return `<input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools">${['Все','Ферма','Сбыт','База','Старт','Сервер','Игрок'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
+function guides(){return `<input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools scroller">${['Все','Ферма','Сбыт','База','Старт','Сервер','Игрок'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
 function backup(){pop('Копия данных','<p>Сохрани файл для переноса на другое устройство. Файл содержит журнал и сохранённые данные.</p><a class="btn primary" id="dl" download="robrun.json">Скачать JSON</a><label>Восстановить из копии<input id="restore" type="file" accept=".json"></label>');$('#dl').href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));$('#restore').onchange=async e=>{try{let file=e.target.files[0];if(file.size>5e6)throw Error();let x=JSON.parse(await file.text()),num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14,str=s=>typeof s==='string'&&s.length<100,valid=l=>[l.k,l.loss,l.inc,l.cost].every(num)
 if((x.done!==undefined&&(!Array.isArray(x.done)||!x.done.every(str)))||(x.wipe!==undefined&&!num(x.wipe))||(x.server!==undefined&&!str(x.server))||!str(x.name)||!str(x.team)||!x.mates.every(l=>valid(l)&&str(l.name))||!x.logs.every(l=>valid(l)&&num(l.time)&&num(l.min)&&str(l.note))||!x.stars.every(num)||x.tables.length>6||!x.tables.every(t=>str(t.name)&&[t.end,t.start,t.sec,t.base,t.bits].every(num)&&Array.isArray(t.counts)&&t.counts.length===3&&t.counts.every(n=>Number.isInteger(n)&&n>=0)&&t.counts.reduce((a,b)=>a+b,0)>0&&t.counts.reduce((a,b)=>a+b,0)<=7))throw Error();m.close();pop('Заменить данные?','<p>В копии '+x.logs.length+' сесс. и '+x.tables.length+' стол. Текущие записи будут заменены.</p>',()=>{d=x;stampTables();save()},'Восстановить')}catch{toast('Не удалось прочитать файл');m.close()}}}
 const sections=['Документы','Транспорт','Строительство','Мебель','Оружие','Производство','Экипировка','Гаджеты']
@@ -389,16 +624,18 @@ function thumb(id){
  return '<span class="thumb">'+symbolFor(id)+(id.startsWith('tattoo_set')?'':'<img data-key="'+safe+'" data-step="0" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" src="'+url+'" onload="this.previousElementSibling.style.display=\'none\'" onerror="itemFallback(this)">')+'</span>'
 }
 
+function centerTabs(){for(const row of document.querySelectorAll('.scroller,#layers')){const active=row.querySelector('.on');if(active)row.scrollLeft+=active.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-active.offsetWidth)/2}}
 function render(){
-$('nav').innerHTML=[[0,'Главная',0],[7,'Карта',7],[4,'Прокачка',1],[2,'Бизнес',2],[3,'Гайды',3]].map(([i,n,k])=>'<button class="'+(i===page||i===3&&[5,6].includes(page)?'on':'')+'" onclick="'+(i===3?'openWiki(0)':i===7?'openWiki(2)':'go('+i+')')+'">'+icon(k)+n+'</button>').join('')
-v.innerHTML=[home,tracker,business,wiki,progression,garage,arsenal,city,alertPanel][page]();tick();online();pins();if(page===4){const strip=$(".strip");strip.scrollLeft=strip.querySelector(".on").offsetLeft-strip.offsetLeft-strip.clientWidth/2+60;document.querySelectorAll(".web").forEach(e=>e.scrollLeft=(e.scrollWidth-e.clientWidth)/2)}if(page===8)syncAlerts()}
-function city(){return '<h2>Карта</h2><section id="atlas">'+maps()+'</section>'+summaryPlaces()}
+updateBack();$('nav').innerHTML=[[0,'Главная',0],[7,'Карта',7],[4,'Прокачка',1],[2,'Бизнес',2],[3,'Гайды',3]].map(([i,n,k])=>'<button class="'+(i===page||i===3&&[5,6].includes(page)?'on':'')+'" onclick="'+(i===3?'openWiki(0)':i===7?'openWiki(2)':'go('+i+')')+'">'+icon(k)+n+'</button>').join('')
+v.innerHTML=[home,tracker,business,wiki,progression,garage,arsenal,city,alertPanel][page]();tick();online();pins();centerTabs();if(page===4){const strip=$(".strip");strip.scrollLeft=strip.querySelector(".on").offsetLeft-strip.offsetLeft-strip.clientWidth/2+60;document.querySelectorAll(".web").forEach(e=>e.scrollLeft=(e.scrollWidth-e.clientWidth)/2)}if($('#trays'))counter($('#trays'));if(page===8)syncAlerts()}
+function city(){return '<div class="mapBar"><h2>Карта</h2><button class="link" onclick="clearMap()">Сбросить фильтры</button></div><section id="atlas">'+maps()+'</section>'}
 function summaryPlaces(){return '<details><summary>Сводка по зданиям</summary><small>Точки из таблицы '+credit+'</small>'+areas.map(([n,e,c])=>'<div class="line"><span>'+esc(n)+' · '+esc(e)+'</span><b>'+c+'</b></div>').join('')+'</details>'}
-function home(){let n=next();return `<section class="splash"><img src="${shots[5][1]}" alt="" fetchpriority="high"><h1>Лути-Бей<span>.</span></h1><input type="search" aria-label="Поиск по игре" placeholder="Предмет, машина, ключ или место…" oninput="globalFind(this.value)"></section><div id="hits"></div>
-${n?'<button class="line spot" onclick="go(2)">'+esc(n.name)+'<b data-end="'+n.end+'"></b></button>':''}
-<div class="launch">${[['Карта',9,'openWiki(2)'],['Прокачка',4,'go(4)'],['Оружие',7,'go(6)'],['Транспорт',1,'go(5)'],['Плантация',8,'prod=0;go(2)'],['Лаборатория',3,'prod=1;go(2)']].map(([n,k,a])=>'<button class="tile" onclick="'+a+'"><img alt="" src="'+shots[k][1]+'"><span>'+n+' ↗</span></button>').join('')}</div>
-<div class="row"><button class="btn" onclick="openWiki(1)">Предметы</button><button class="pill" aria-label="Избранное" onclick="openWiki(4)">★ <span class="favCount">${favorites().length}</span></button><div id="wipeBox">${wipeBlock()}</div></div><div class="card" id="live"></div>`}
+function home(){let n=next();return `<section class="splash"><img src="${shots[5][1]}" alt="" fetchpriority="high"><h1>Лути-Бей<span>.</span></h1><input type="search" aria-label="Поиск по игре" placeholder="Поиск по игре…" oninput="globalFind(this.value)"></section><div id="hits"></div>
+${n?'<button class="line spot" onclick="prod=0;go(2)">'+esc(n.name)+'<b data-end="'+n.end+'"></b></button>':''}
+<div class="launch">${[['Карта',9,'openWiki(2)'],['Прокачка',4,'go(4)'],['Оружие',7,'go(6)'],['Транспорт',1,'go(5)'],['Плантация',8,'prod=0;go(2)'],['Лаборатория',3,'prod=1;go(2)']].map(([n,k,a])=>'<button class="tile" onclick="'+a+'"><img alt="" src="'+shots[k][1]+'"><span>'+n+'</span></button>').join('')}</div>
+<div class="dash"><button class="btn" onclick="openWiki(1)">Предметы <b>${goods.length}</b></button><button class="btn" aria-label="Избранное" onclick="openWiki(4)">Избранное <b class="favCount">${favorites().length}</b></button><div id="wipeBox">${wipeBlock()}</div></div><div class="card" id="live"></div>`}
 function globalFind(q){
+q=q.trim()
 let list=[],hit=x=>norm(x).includes(norm(q.trim())),add=(title,sub,action,id)=>list.push('<button class="spot line" onclick="'+action+'">'+(id?thumb(id):'')+'<b style="flex:1">'+esc(title)+'</b><small>'+esc(sub)+' ↗</small></button>')
 if(q.trim()){
 ;[['Кусты и урожай','farm'],['Центр сбыта и продажа лута','sales'],['Грузы','cargo'],['Бонусы соло','solo']].forEach(([n,k])=>{if(hit(n))add(n,'Справочник',"handbook('"+k+"')")})
@@ -541,16 +778,16 @@ function detail(id,follow=false){
  pop(esc(b.name),`<div class="heroItem">${thumb(id)}${heart(id)}</div>${trail.length>1?'<button type="button" class="link" onclick="trail.pop();detail(trail.pop(),true)">← Назад к предмету</button>':''}${itemText(id)}`)
  m.scrollTop=0
 }
-let scaleTree=innerWidth<500?.83:1
+let scaleTree=innerWidth<500?Math.max(.7,(innerWidth-32)/480):1
 function progression(){
  return `<div class="row"><h2>Изучения Ленни</h2><button class="pill" onclick="openWiki(4)">★ Избранное</button></div><input type="search" placeholder="Найти изучение во всех ветках" value="${esc(treeQuery)}" oninput="treeQuery=this.value;$('#branches').innerHTML=branches()"><div class="tools strip">${[6,4,1,5,2,0,3,7].map(i=>`<button class="pill ${i===branch?'on':''}" onclick="branch=${i};treeQuery='';render()">${sections[i]}</button>`).join('')}</div><div id="branches">${branches()}</div>`
 }
 function branches(){
  if(treeQuery.trim())return tree.filter(x=>norm(x[1]).includes(norm(treeQuery.trim()))).map(x=>`<button class="node" onclick="research('${x[0]}')">${thumb(x[0])}${esc(x[1])} ${learned(x[0])?'✓':''}</button>`).join('')||'<p>Нет совпадений</p>'
  const a=tree.filter(x=>x[2]===branch),n=a.filter(x=>learned(x[0])).length
- return `<div class="row"><b>${sections[branch]} · ${n} / ${a.length}</b><div><button class="pill" onclick="zoomWeb(-1)">−</button> <button class="pill" onclick="zoomWeb(1)">＋</button></div></div><progress max="${a.length}" value="${n}"></progress><small>Выбери предмет и отметь изученные шаги</small>${a.filter(x=>!a.some(y=>y[0]===x[7])).sort((x,y)=>a.filter(z=>chain(z[0])[0]===y[0]).length-a.filter(z=>chain(z[0])[0]===x[0]).length).map(root=>web(root,a)).join('')}`
+ return `<div class="row"><b>${sections[branch]} · ${n} / ${a.length}</b><div><button class="pill" aria-label="Уменьшить схему" onclick="zoomWeb(-1)">−</button> <button class="pill" aria-label="Увеличить схему" onclick="zoomWeb(1)">＋</button></div></div><progress max="${a.length}" value="${n}"></progress><small>Выбери предмет и отметь изученные шаги</small>${a.filter(x=>!a.some(y=>y[0]===x[7])).sort((x,y)=>a.filter(z=>chain(z[0])[0]===y[0]).length-a.filter(z=>chain(z[0])[0]===x[0]).length).map(root=>web(root,a)).join('')}`
 }
-function zoomWeb(i){scaleTree=Math.min(1.4,Math.max(.55,scaleTree+i*.15));document.querySelectorAll('.canvas').forEach(el=>el.style.zoom=scaleTree)}
+function zoomWeb(i){scaleTree=Math.min(1.4,Math.max(.55,scaleTree+i*.15));document.querySelectorAll('.web').forEach(box=>{const fraction=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth;box.querySelector('.canvas').style.zoom=scaleTree;box.scrollLeft=box.scrollWidth*fraction-box.clientWidth/2})}
 function web(root,a){
  let leaf=0,rows=0,nodes='',lines=''
  function walk(x,level){
@@ -581,14 +818,14 @@ function research(id){
 function jumpTree(i){branch=i;treeQuery='';go(4)}
 function garage(){return `<h2>Транспорт</h2><div class="tools">${['По цене','По скорости','По грузам'].map((n,i)=>'<button class="pill '+(sortBy===i?'on':'')+'" onclick="sortBy='+i+';render()">'+n+'</button>').join('')}<button class="link" onclick="jumpTree(1)">Тюнинг ↗</button></div><div class="results">${cars.slice().sort((a,b)=>sortBy===1?b[1]-a[1]:sortBy===2?(parseInt(b[5])||0)-(parseInt(a[5])||0):lookup(a[0])[4]-lookup(b[0])[4]).map(([id,s,a,h,t,c])=>`<button class="item" onclick="vehicle('${id}')">${thumb(id)}<h3>${lookup(id)[1]}</h3><small>${a===null?'Вертолёт':'Скорость '+s+' · Грузы '+c}</small><div class="price">${cash(lookup(id)[4])}</div></button>`).join('')}</div>
 <details><summary>Аренда и служебные машины</summary><p>Fukurou Spark выдаётся в аренду до покупки личного транспорта. Багажник на 12 ячеек, одно грузовое место. Забери вещи до смены машины.</p><p>На смене доступны Longhorn Outrider и патрульная машина. Полицейский Longhorn Wild отличается от гражданского. В таблице вики у служебных версий по 42 ячейки и 12 грузовых мест.</p></details>`}
-function vehicle(id){let [,s,a,h,t,c,seats,l]=cars.find(x=>x[0]===id);pop(lookup(id)[1],`${thumb(id)}${heart(id)}<p>Поселение от уровня ${l} · ${seats?seats+' места':'Нужна вертолётная площадка'}</p>${[['Скорость',s],['Разгон',a],['Управляемость',h]].filter(x=>x[1]!==null).map(([k,v])=>k+' · '+v+'<progress max="100" value="'+v+'"></progress>').join('')}${seats?'<p>Багажник · '+t+' ячеек<br>Грузовые места · '+c+'</p><small>Стрелка показывает максимум после установки сумок или каркасов.</small>':''}<h3>Покупка · ${cash(lookup(id)[4])}</h3><button type="button" class="btn primary" onclick="research('${id}')">Путь у Ленни →</button>`)}
+function vehicle(id){let [,s,a,h,t,c,seats,l]=cars.find(x=>x[0]===id);pop(lookup(id)[1],`${thumb(id)}${heart(id)}<p>Поселение от уровня ${l} · ${seats?seats+' места':'Нужна вертолётная площадка'}</p>${[['Скорость',s],['Разгон',a],['Управляемость',h]].filter(x=>x[1]!==null).map(([k,v])=>k+' · '+v+'<progress aria-label="'+k+'" max="100" value="'+v+'"></progress>').join('')}${seats?'<p>Багажник · '+t+' ячеек<br>Грузовые места · '+c+'</p><small>Стрелка показывает максимум после установки сумок или каркасов.</small>':''}<h3>Покупка · ${cash(lookup(id)[4])}</h3><button type="button" class="btn primary" onclick="research('${id}')">Путь у Ленни →</button>`)}
 const gLabels=['Урон','В голову','Темп','Магазин','Дальность','DPS']
 function arsenal(){return '<h2>Оружие</h2><input placeholder="Найти модель или Mk" value="'+esc(gunQuery)+'" oninput="gunQuery=this.value;document.getElementById(\'gunlist\').innerHTML=gunlist()"><div class="tools">'+['Название',...gLabels].map((n,i)=>'<button class="pill '+(gunSort===i+1?'on':'')+'" onclick="gunSort='+(i+1)+';render()">'+n+'</button>').join('')+'</div><div id="gunlist" class="results">'+gunlist()+'</div>' }
 function gunlist(){return weapons.filter(x=>norm(x[1]).includes(norm(gunQuery.trim()))).sort((a,b)=>gunSort===1?a[1].localeCompare(b[1]):+b[gunSort]-a[gunSort]).map(x=>'<button class="item" onclick="gun('+weapons.indexOf(x)+')">'+thumb(x[0])+'<h3>'+esc(x[1])+'</h3><small>Урон '+x[2]+' · Магазин '+x[5]+'</small><div class="price">'+(gunSort===1?'DPS '+x[7]:gLabels[gunSort-2]+' '+x[gunSort])+'</div></button>').join('')||'<p>Модель не найдена.</p>'}
 function gun(i){let x=weapons[i];pop(esc(x[1]),thumb(x[0])+heart(x[0])+'<small>Параметры в ROB RUN · версия 0.7.0</small>'+gLabels.map((s,j)=>'<div class="line">'+s+'<b>'+x[j+2]+['','',' / мин','',' м',''][j]+'</b></div>').join('')+'<p>Дальность дана для полного игрового урона. DPS — расчётное значение.</p>'+(lookup(x[0])?`<button type="button" class="btn primary" onclick="research('${x[0]}')">Путь у Ленни →</button>`:''))}
-function business(){return '<div class="tools"><button class="pill '+(!prod?'on':'')+'" onclick="prod=0;go(2)">Плантация</button><button class="pill '+(prod?'on':'')+'" onclick="prod=1;go(2)">Химичка</button><button class="link" onclick="jumpTree(5)">Прокачка →</button></div>'+(prod?lab():farm())}
+function business(){return '<div class="tools scroller"><button class="pill '+(!prod?'on':'')+'" onclick="prod=0;go(2)">Плантация</button><button class="pill '+(prod?'on':'')+'" onclick="prod=1;go(2)">Химичка</button><button class="link" onclick="jumpTree(5)">Прокачка →</button></div>'+(prod?lab():farm())}
 function crops(){return `<div class="row"><h2>Плантация</h2><button class="btn primary" onclick="table()">+ Стол</button></div>${topics()}<div class="card"><h3>Полный стол · 6 кустов</h3><div class="line">Плантация + первый стол<b>$ 140 000</b></div><div class="line">Исследования с нуля<b>$ 180 000</b></div><p>Кусты находят на локациях. Побеги продолжают расти, когда ты выходишь из игры. После созревания новый цикл ждёт сбора.</p><div class="fields"><label>Кусты<select id="bush" onchange="yieldCalc()"><option value="4000">Необычные</option><option value="6000">Эпические</option><option value="8000">Легендарные</option></select></label><label>Улучшения<select id="bits" onchange="yieldCalc()"><option value="0">Нет</option><option value="1">Вентилятор</option><option value="3">+ Насос</option><option value="7">+ УФ-лампа</option></select></label></div><div class="mini" id="profit">${yieldText(4000,0)}</div><small>За сбор обычно 2–4 пакета с куста. Расчёт без бонусов и задержек.</small></div>${articles([1,3,12,24])}`}
-function yieldText(price,bits){return slots([4000,6000,8000].map(x=>x===price?6:0))+'<b class="green">'+cash(price*12)+' – '+cash(price*24)+'</b> за '+clock(duration(bits))+' мин'}
+function yieldText(price,bits){return slots([4000,6000,8000].map(x=>x===price?6:0))+'<b class="green">'+cash(price*12)+' – '+cash(price*24)+'</b> за '+cycleLabel(duration(bits))}
 function yieldCalc(){$('#profit').innerHTML=yieldText(+$('#bush').value,+$('#bits').value)}
 function lab(){return `<h2>Химическая лаборатория</h2><p>В отличие от кустов, каждая партия требует нового игрового груза. Канистры встречаются на заправках и в подсобках магазинов. Добыча случайная.</p>
 <div class="grid"><section class="card"><h3>Что открыть у Ленни</h3>${['meth_lab_1','cargo_production_workbench_1','cargo_charge_workbench_lab_freezer_1','cargo_workbench_lab_table_1'].map((id,i)=>`<button class="spot line" onclick="research('${id}')">${thumb(id)}<span style="flex:1">${['Постройка','Реактор I','Фризер I','Стол для фасовки'][i]} ↗</span><b>${cash(lookup(id)[4])}</b></button>`).join('')}<p>До кристаллов — $ 170 000 за оборудование и $ 195 000 за исследования. Стол опционален.</p></section>
@@ -599,10 +836,18 @@ function lab(){return `<h2>Химическая лаборатория</h2><p>В
 function labResult(i,n){let x=[10000,15000,25000][i]*n;return '<div class="line">Концентрат<b>'+cash(x)+'</b></div><div class="line">Кристаллы<b class="green">'+cash(3*x)+'</b></div>'}
 function labCalc(){let n=+$('#trays').value;$('#labresult').innerHTML=Number.isInteger(n)&&n>=1&&n<=8?labResult($('#quality').selectedIndex,n):'Укажи от 1 до 8 лотков.'}
 
-for(let t of d.tables)delete t.sending
 stampTables()
 window.Telegram?.WebApp?.ready()
 window.Telegram?.WebApp?.expand()
+function updateBack(){
+ const back=tg?.BackButton
+ if(!back||tg.isVersionAtLeast&&!tg.isVersionAtLeast('6.1'))return
+ if(m.open||page!==0)back.show();else back.hide()
+}
+if(tg?.BackButton&&(!tg.isVersionAtLeast||tg.isVersionAtLeast('6.1'))){
+ tg.BackButton.onClick(()=>{if(m.open)m.close();else if([5,6].includes(page))openWiki(0);else go(0)})
+ m.addEventListener('close',updateBack)
+}
 function route(){page=({farm:2,wiki:3,tracker:1,progress:4,cars:5,weapons:6,lab:2,items:3,areas:7,alerts:8,gallery:3,favorites:3})[new URLSearchParams(location.search).get('tab')]||0
 mode=Math.max(0,['wiki','items','areas','gallery','favorites'].indexOf(new URLSearchParams(location.search).get('tab')))
 prod=Number(new URLSearchParams(location.search).get('tab')==='lab')
