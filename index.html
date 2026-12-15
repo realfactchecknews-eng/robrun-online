@@ -11,7 +11,28 @@
 .viewport{overflow:auto;max-height:62vh;border-radius:16px;background:#1a2934;overscroll-behavior:contain}.plan{position:relative}.plan>img{display:block;width:100%;height:100%;position:absolute}.pin{position:absolute;transform:translate(-50%,-50%);background:#19232f;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #10101688;border-radius:100%;width:29px;height:29px;display:grid;place-items:center;padding:0;font:800 14px system-ui}.pin.building{background:#c4fc50;color:#121615;border-color:#1d2715}.pin.multi{background:#6943d1;color:#fff}.plan>img{pointer-events:none}.pin:active{transform:translate(-50%,-50%)}.pin:hover{z-index:3;outline:3px solid #fff}.spot{width:100%;background:transparent}.spot small.green{white-space:nowrap}#layers{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}#layers button{white-space:nowrap}dialog .line small{overflow-wrap:anywhere}.splash{isolation:isolate;position:relative;overflow:hidden;padding:38px;border-radius:20px;background:#1a2131}.splash img,.splash:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.splash:after{content:'';background:linear-gradient(90deg,#090a12ed,#100b1b19);z-index:-1}.splash h1 span{color:var(--g)}.splash input{max-width:470px;border:1px solid #ffffff47;background:#101115ee}.launch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.launch .tile{aspect-ratio:2}.launch .tile span{font-size:21px}.launch .tile:after{background:linear-gradient(0deg,#0b0b13fa,#0b0b130d 90%)}.branches{columns:2;column-gap:16px}.branches section{break-inside:avoid;padding:14px;background:#1b1c22;border-radius:15px;margin-bottom:15px}.node{display:flex;align-items:center;width:100%;gap:10px;padding:10px 0}.node small{display:block;font-size:12px}.node i{margin-left:auto;color:var(--g);font:600 12px monospace}.twigs{border-left:2px solid #48552e;padding-left:13px;margin-left:12px}.twigs .node{position:relative}.twigs .node:before{content:'';background:#779048;height:2px;width:13px;position:absolute;left:-13px}.twigs .twigs .twigs{margin-left:0;padding-left:6px}.thumb{width:44px;height:44px;object-fit:contain;flex-shrink:0}.item .thumb{width:100%;height:118px;background:radial-gradient(#393b46,#15161b);padding:10px;border-radius:12px;margin-bottom:10px}.src{font-size:13px;margin-top:18px}.item{width:100%}#hits .spot{padding:10px}.slot{color:var(--g)}.tools .pill{min-height:36px}.row h2{overflow-wrap:anywhere}dialog h2{max-width:80%}.line b{overflow-wrap:anywhere}
 @media(max-width:850px){.branches{columns:1}.launch{grid-template-columns:1fr 1fr;gap:9px}.launch .tile{aspect-ratio:1.55}.launch .tile span{font-size:16px;left:11px;bottom:9px}.splash{padding:19px}.splash h1{font-size:38px}.splash input{font-size:14px}.item .thumb{height:88px}nav button{padding:7px 4px;font-size:10px}.node{font-size:13px;gap:6px}.node small{font-size:11px}.node .thumb{width:32px;height:32px}.branches section{padding:10px}.node span{min-width:0;overflow-wrap:anywhere}}
 .thumb{display:grid;place-items:center;position:relative;overflow:hidden;background:#272932;border-radius:10px;vertical-align:middle}.thumb svg{width:63%;height:63%;max-height:62px;color:var(--tint,#bac3cc);grid-area:1/1}.thumb img,.artbox .thumb img{position:absolute;width:100%;height:100%;object-fit:contain;padding:4px;inset:0}.artbox .thumb{width:100%;height:100%;background:transparent;display:grid}.artbox .thumb img,.item>.thumb img{padding:10px}.artbox .thumb svg{max-height:62px}.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:9px 0 15px}.slots>div{border:1px dashed #555866;border-radius:8px;aspect-ratio:1}.slots .thumb{background:none;width:100%;height:100%}.slots .b0,.slots .b1,.slots .b2{background:color-mix(in srgb,var(--tint) 12%,#15171a);border:1px solid var(--tint)}.b0{--tint:#91dc67}.b1{--tint:#c19afa}.b2{--tint:#ffc45e}.slots .thumb img{padding:1px}.upOpt{display:flex;align-items:center;gap:6px;margin:4px 0}.upOpt .thumb,.minirow .thumb{width:30px;height:30px}.minirow b{flex:1}.minirow{font-size:14px}.btn:disabled{opacity:.5;cursor:default}#wipeBox{max-width:100%}#wipeBox button{overflow-wrap:anywhere;white-space:normal}form>.thumb{height:115px;width:100%;margin-bottom:10px}.node .thumb{width:32px;height:32px}.node span{overflow-wrap:anywhere}.node .thumb svg{width:22px;height:22px}.artbox{display:block}.artbox .thumb{position:relative}.item>.thumb{display:grid}.item>.thumb svg{width:56px;height:56px}
-.bell{display:flex;padding:7px;color:var(--g)}#remote span{overflow-wrap:anywhere}#remote button{flex-shrink:0}@media(max-width:370px){header .row{gap:2px}.logo{font-size:20px}}</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=072"></script>
+.bell{display:flex;padding:7px;color:var(--g)}#remote span{overflow-wrap:anywhere}#remote button{flex-shrink:0}@media(max-width:370px){header .row{gap:2px}.logo{font-size:20px}}.web{overflow:auto;background:radial-gradient(#393b46 1px,transparent 1px) center/16px 16px,#13141b;border:1px solid #30323b;border-radius:20px;margin:14px 0}
+.canvas{position:relative;margin:auto}
+.orb{position:absolute;width:110px;height:114px;padding:4px;border-radius:18px;border:1px solid #454956;background:linear-gradient(145deg,#2c303c,#181a21);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;text-align:center;box-shadow:0 6px 12px #0005}
+.orb b{font-size:12px;line-height:1.13;overflow-wrap:anywhere}
+.orb small{font-size:11px;color:#cad0df}
+.orb .thumb{background:none;width:46px;height:46px}
+.lit,.orb:hover{border-color:var(--g);background:linear-gradient(145deg,#364529,#1b221b)}
+.lit small,.step[aria-pressed=true],.heart[aria-pressed=true]{color:var(--g)}
+.step,.favrow{display:flex;width:100%;text-align:left;align-items:center;gap:8px;padding:10px 0;font-size:14px}
+.step i{border:1px solid #747b86;border-radius:7px;min-width:22px;height:22px;text-align:center;font-style:normal}
+.step[aria-pressed=true] i{background:var(--g);color:#111}
+.slotItem,.heroItem{position:relative}
+.slotItem .item{height:100%;text-align:left}
+.heart{flex:none;width:40px;height:40px;font-size:25px;border-radius:14px;background:#151720ed;color:white;display:grid;place-items:center;padding:0}
+.slotItem .heart,.heroItem .heart{position:absolute;right:6px;top:6px}
+.heroItem .thumb{width:100%;height:124px;background:radial-gradient(#39404a,#202129);border-radius:16px}
+.heroItem img{filter:drop-shadow(0 6px 7px #0006)}
+.strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.strip button{flex:none}
+#branches progress,dialog progress{appearance:none;height:6px;border:0;border-radius:6px;background:#282c36;overflow:hidden}
+progress::-webkit-progress-bar{background:#282c36}progress::-webkit-progress-value{background:var(--g)}
+</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=072"></script>
 <header><button class="logo" onclick="go(0)">ROB<em>RUN</em> <small>APP</small></button><nav></nav><div class="row"><button aria-label="Напоминания" title="Напоминания" class="bell" onclick="go(8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M5 10a7 7 0 0114 0v5l2 3H3l2-3zM10 21h4"/></svg></button><button class="btn" onclick="go(1)">Журнал ↗</button></div></header>
 <main><div id="view"></div><footer><a href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">@robrunapp_bot ↗</a> · Неофициальный помощник ROB RUN · <a href="privacy.html">Конфиденциальность</a> · Данные в этом браузере · <button class="link" onclick="backup()">Копия данных</button></footer></main>
 <dialog id="modal"></dialog><div hidden id="msg"></div>
@@ -25,7 +46,7 @@ function toast(s){$('#msg').textContent=s;$('#msg').hidden=false;clearTimeout(to
 function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Нет доступа к хранилищу. Скачай копию данных.')}m.close();render()}
 function go(i){
 page=i;if(i===2)pullCycles()
-let tab=['home','tracker',prod?'lab':'farm',['wiki','items','areas','gallery'][mode],'progress','cars','weapons','areas','alerts'][page]
+let tab=['home','tracker',prod?'lab':'farm',['wiki','items','areas','gallery','favorites'][mode],'progress','cars','weapons','areas','alerts'][page]
 if(location.protocol==='https:'){
 let u=new URL(location.href);u.searchParams.set('tab',tab)
 if(u.href!==location.href)history.pushState({tab},'',u)
@@ -71,7 +92,7 @@ function inspectSpot(i){
 if(m.open)m.close()
 let [a,x,y,n,sub,need,loot,img,info,cat]=poi[i]
 let keys=need.filter(isKey),rest=need.filter(k=>!isKey(k))
-let row=(name,id,qty)=>'<div class="line">'+thumb(id)+'<span style="flex:1">'+esc(name)+'</span>'+(qty?'<b>×'+qty+'</b>':'')+'</div>'
+let row=(name,id,qty)=>'<div class="line">'+thumb(id)+'<span style="flex:1">'+esc(name)+'</span>'+(qty?'<b>×'+qty+'</b>':'')+heart(id)+'</div>'
 let target={116:0,117:4,118:3}[i]
 pop(n,'<p>'+esc(sub)+'</p>'+(loot.length?'<h2>Ключи и карты</h2><small>Для отдельных комнат и контейнеров.</small>'+ (keys.map(([t,q,id],i)=>row(t+(keys.filter(k=>k[0]===t).length>1?' · вариант '+keys.slice(0,i+1).filter(k=>k[0]===t).length:''),id,q)).join('')||'<p>В справочнике нет сведений о ключах.</p>')+'<h2>Возможный лут</h2><small>Примеры, выпадение не гарантировано</small>'+loot.map(([t,id])=>row(t,id)).join('')+(rest.length?'<h2>Дополнительно</h2>'+rest.map(([t,q,id])=>row(t,id,q)).join(''):'')+'<div class="tools">'+info.map(([t,q])=>'<span class="pill">'+esc(t)+' · '+q+'</span>').join('')+'</div><a href="https://robrun.pro/ru/map" target="_blank">ROBRUN.PRO ↗</a> · ': '<p>'+({vehicle:'Здесь может появиться автомобиль.',heli:'Место возможного появления вертолёта.',atm:'Местоположение банкомата.',loot:'Возможна добыча. Состав не указан.',treasure:'Возможное место появления клада.',parking:'Здесь отмечен паркомат.',fence:'Место встречи со скупщиком.'}[cat]||'Данные о предметах и ключах для этой точки отсутствуют.')+'</p>')+(target!==undefined?'<button type="button" class="btn primary" onclick="m.close();mapGo('+target+')">Открыть карту →</button> ':'')+'<a target="_blank" href="https://robrunwiki.net/ru/map/">Карта вики ↗</a>');m.scrollTop=0
 }
@@ -82,18 +103,18 @@ let id=url.split('/').at(-2),color=({'Необычный':'#adf974','Эпиче�
 return '<div class="artbox" style="--tint:'+color+'">'+thumb(id)+'</div>'
 }
 let mode=0,query='',group='',rare='',order='',limit=18,shot=5
-const names=['Гайды','Предметы','Карты','Галерея'],credit='<a href="https://robrunwiki.com/en/data/" target="_blank" rel="noopener">ROB RUN Wiki ↗</a>',steamLink='<a target="_blank" rel="noopener" href="https://store.steampowered.com/app/4262460/">Кадры игры © Kefir · Steam ↗</a>'
+const names=['Гайды','Предметы','Карты','Галерея','★ Избранное'],credit='<a href="https://robrunwiki.com/en/data/" target="_blank" rel="noopener">ROB RUN Wiki ↗</a>',steamLink='<a target="_blank" rel="noopener" href="https://store.steampowered.com/app/4262460/">Кадры игры © Kefir · Steam ↗</a>'
 function openWiki(i){if(i===0){cat='Все';filter=''}layer=mapId?'Все':'Здания';mode=i;query=group=rare=order='';limit=18;go(i===2?7:3)}
 function photo(i){if(m.open)m.close();m.className='viewer';m.onclose=()=>{m.className='';m.onclose=null};pop(shots[i][0],'<img style="width:100%" src="'+shots[i][2]+'"><div class="row"><button type="button" class="btn" onclick="photo('+((i+9)%10)+')">←</button>'+steamLink+'<button type="button" class="btn" onclick="photo('+((i+1)%10)+')">→</button></div>')}
 function options(arr,label,value){return '<option value="">'+label+'</option>'+[...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')).map(x=>'<option '+(value===x?'selected':'')+'>'+esc(x)+'</option>').join('')}
 function wiki(){let g=mode===1
-return '<div class="row"><h1>Rob <em>Wiki</em></h1><a href="https://t.me/s/robrungame" target="_blank">Новости игры ↗</a></div><div class="tools"><button class="pill" onclick="go(6)">Оружие</button><button class="pill" onclick="go(5)">Транспорт</button>'+names.map((n,i)=>i===2?'':'<button class="pill '+(i===mode?'on':'')+'" onclick="openWiki('+i+')">'+n+'</button>').join('')+'</div>'+
-(!mode?guides():mode===3?'<p>'+steamLink+'</p><div class="grid">'+shots.map(([name,url],i)=>'<button class="tile" onclick="photo('+i+')"><img loading="lazy" src="'+url+'" alt=""><span>'+name+' ↗</span></button>').join('')+'</div>':
-(g?'':'<section id="atlas">'+maps()+'</section>')+'<p><small>'+credit+' · версия 0.7.0 · '+(g?'Иконки © Kefir. Цены скупщика в $ · прочерк — нет цены.':'Группировка по зданиям. <a href="https://robrunwiki.com/map/" target="_blank">Карта вики ↗</a>')+'</small></p><input type="search" value="'+esc(query)+'" placeholder="'+(g?'Название на русском или английском':'Район или здание')+'" oninput="query=this.value;refind()"><div class="fields"><select aria-label="Раздел" onchange="group=this.value;refind()">'+options(g?goods.map(x=>x[2]):areas.map(x=>x[1]),g?'Все категории':'Все районы',group)+'</select>'+(g?'<select aria-label="Редкость" onchange="rare=this.value;refind()">'+options(goods.map(x=>x[3]),'Любая редкость',rare)+'</select>':'')+'</div>'+(g?'<label><input type="checkbox" '+(order?'checked':'')+' onchange="order=this.checked;refind()"> Сначала дорогие</label>':'')+'<section id="results">'+results()+'</section>')}
+return '<div class="row"><h1>Справочник</h1><a href="https://t.me/s/robrungame" target="_blank">Новости игры ↗</a></div><div class="tools"><button class="pill" onclick="go(6)">Оружие</button><button class="pill" onclick="go(5)">Транспорт</button>'+names.map((n,i)=>i===2||i===3?'':'<button class="pill '+(i===mode?'on':'')+'" onclick="openWiki('+i+')">'+n+'</button>').join('')+'</div>'+
+(mode===4?collection():!mode?guides():mode===3?'<p>'+steamLink+'</p><div class="grid">'+shots.map(([name,url],i)=>'<button class="tile" onclick="photo('+i+')"><img loading="lazy" src="'+url+'" alt=""><span>'+name+' ↗</span></button>').join('')+'</div>':
+(g?'':'<section id="atlas">'+maps()+'</section>')+'<p><small>'+credit+' · версия 0.7.0 · '+(g?'Иконки © Kefir. Цены скупщика в $ · прочерк — нет цены.':'Группировка по зданиям. <a href="https://robrunwiki.com/map/" target="_blank">Карта вики ↗</a>')+'</small></p><input type="search" value="'+esc(query)+'" placeholder="'+(g?'Найти предмет':'Район или здание')+'" oninput="query=this.value;refind()"><div class="fields"><select aria-label="Раздел" onchange="group=this.value;refind()">'+options(g?goods.map(x=>x[2]):areas.map(x=>x[1]),g?'Все категории':'Все районы',group)+'</select>'+(g?'<select aria-label="Редкость" onchange="rare=this.value;refind()">'+options(goods.map(x=>x[3]),'Любая редкость',rare)+'</select>':'')+'</div>'+(g?'<label><input type="checkbox" '+(order?'checked':'')+' onchange="order=this.checked;refind()"> Сначала дорогие</label>':'')+'<section id="results">'+results()+'</section>')}
 function refind(reset=true){if(reset)limit=18;$('#results').innerHTML=results()}
 function results(){let g=mode===1,normalize=x=>x.toLowerCase().replaceAll('ё','е'),a=(g?goods:areas).filter(x=>(!group||group===x[g?2:1])&&(!g||!rare||rare===x[3])&&normalize(x[0]+' '+x[1]).includes(normalize(query.trim())))
 if(g&&order)a.sort((x,y)=>(y[5]??-1)-(x[5]??-1))
-return '<p>Найдено: '+a.length+(g?'':' · Точек: '+a.reduce((s,x)=>s+x[2],0))+'</p><div class="results">'+a.slice(0,limit).map(([n,e,c,r,l,h,u])=>g?'<a class="item" href="'+esc(u)+'" target="_blank" rel="noopener">'+picture(u,r,n)+'<small>'+esc(c)+' · '+esc(r||'—')+'</small><h3>'+esc(n)+' ↗</h3><div class="price">'+(l===null?'—':cash(l)+(h!==null&&h!==l?' – '+fmt(h):''))+'</div></a>':'<div class="item">'+locationArt(n,e)+'<small>'+esc(e)+'</small><h3>'+esc(n)+'</h3><div class="price">Точек: '+c+'</div></div>').join('')+'</div>'+(a.length>limit?'<button class="btn" onclick="limit+=18;refind(false)">Показать ещё ↓</button>':'')}
+return '<p>Найдено: '+a.length+(g?'':' · Точек: '+a.reduce((s,x)=>s+x[2],0))+'</p><div class="results">'+a.slice(0,limit).map(([n,e,c,r,l,h,u])=>g?'<div class="slotItem"><button class="item" data-id="'+esc(u.split('/').at(-2))+'" onclick="detail(this.dataset.id)">'+picture(u,r,n)+'<small>'+esc(c)+' · '+esc(r||'—')+'</small><h3>'+esc(n)+'</h3><div class="price">'+(l===null?'—':cash(l)+(h!==null&&h!==l?' – '+fmt(h):''))+'</div></button>'+heart(u.split('/').at(-2))+'</div>':'<div class="item">'+locationArt(n,e)+'<small>'+esc(e)+'</small><h3>'+esc(n)+'</h3><div class="price">Точек: '+c+'</div></div>').join('')+'</div>'+(a.length>limit?'<button class="btn" onclick="limit+=18;refind(false)">Показать ещё ↓</button>':'')}
 let snap,series=[],lastFetch=0,pending=false
 async function online(){
 if(!$('#live'))return
@@ -288,9 +309,9 @@ db.push(
 ['Игрок','Как перенести статистику в Telegram?','Скачай JSON через «Копия данных» на прежнем устройстве и восстанови его в новом браузере. Восстановление заменяет старые записи. Перед сменой домена сохрани копию ещё раз.',null],
 ['Ферма','Как работают напоминания?','Напиши /start боту и открой приложение кнопкой под сообщением. В колокольчике выбери таймер или задай время вручную. Нажми «Собрал» здесь или под уведомлением, чтобы запустить следующий цикл. /timers показывает список, /stop очищает его.',null])
 function articles(ids){return ids.map(i=>{let [c,title,body,s]=db[i];return `<details><summary><span><small>${c}</small><br>${title}</span></summary><p>${body}</p><div class="tools"><button class="pill" onclick="star(${i},this)">${d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}</button>${s===null?'':'<a class="pill" rel="noopener" target="_blank" href="'+sources[s]+'">Источник ↗</a>'}${c==='Ферма'?'<button class="pill" onclick="prod=0;go(2)">Таймеры →</button>':''}</div></details>`}).join('')||'<p>Ничего не найдено. Попробуй другую категорию.</p>'}
-function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else d.stars.push(i);try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить')}if(cat==='Избранное'&&page===3)render();else el.textContent=d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}
+function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else d.stars.push(i);try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить')}if(mode===4&&page===3)render();else el.textContent=d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}
 function wikiMatches(){return articles(db.map((_,i)=>i).filter(i=>(cat==='Все'||cat===db[i][0]||cat==='Избранное'&&d.stars.includes(i))&&db[i].join(' ').toLowerCase().replaceAll('ё','е').includes(filter.trim().toLowerCase().replaceAll('ё','е'))))}
-function guides(){return `<input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools">${['Все','Ферма','База','Старт','Сервер','Игрок','Избранное'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
+function guides(){return `<input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools">${['Все','Ферма','База','Старт','Сервер','Игрок'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
 function backup(){pop('Копия данных','<p>Сохрани файл для переноса на другое устройство. Файл содержит журнал и сохранённые данные.</p><a class="btn primary" id="dl" download="robrun.json">Скачать JSON</a><label>Восстановить из копии<input id="restore" type="file" accept=".json"></label>');$('#dl').href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));$('#restore').onchange=async e=>{try{let file=e.target.files[0];if(file.size>5e6)throw Error();let x=JSON.parse(await file.text()),num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14,str=s=>typeof s==='string'&&s.length<100,valid=l=>[l.k,l.loss,l.inc,l.cost].every(num)
 if((x.done!==undefined&&(!Array.isArray(x.done)||!x.done.every(str)))||(x.wipe!==undefined&&!num(x.wipe))||(x.server!==undefined&&!str(x.server))||!str(x.name)||!str(x.team)||!x.mates.every(l=>valid(l)&&str(l.name))||!x.logs.every(l=>valid(l)&&num(l.time)&&num(l.min)&&str(l.note))||!x.stars.every(num)||x.tables.length>6||!x.tables.every(t=>str(t.name)&&[t.end,t.start,t.sec,t.base,t.bits].every(num)&&Array.isArray(t.counts)&&t.counts.length===3&&t.counts.every(num)&&t.counts.reduce((a,b)=>a+b,0)>0&&t.counts.reduce((a,b)=>a+b,0)<=7))throw Error();m.close();pop('Заменить данные?','<p>В копии '+x.logs.length+' сесс. и '+x.tables.length+' стол. Текущие записи будут заменены.</p>',()=>{d=x;stampTables();save()},'Восстановить')}catch{toast('Не удалось прочитать файл');m.close()}}}
 const sections=['Документы','Транспорт','Строительство','Мебель','Оружие','Производство','Экипировка','Гаджеты']
@@ -309,23 +330,23 @@ function symbolFor(id){
 }
 function itemFallback(img){
  let id=img.dataset.key,step=+img.dataset.step
- if(!step&&!id.startsWith('tattoo_set')){img.dataset.step='1';img.src='https://robrun.info/shared/items/'+encodeURIComponent(id)+'.webp'}
+ if(!step&&!id.startsWith('tattoo_set')){img.dataset.step='1';img.src='https://robrunwiki.com/icons/'+encodeURIComponent(id)+'.png'}
  else img.remove()
 }
 function thumb(id){
- let safe=esc(id),url='https://robrunwiki.com/icons/'+encodeURIComponent(id)+'.png'
+ let safe=esc(id),url='https://robrun.info/shared/items/'+encodeURIComponent(id)+'.webp'
  return '<span class="thumb">'+symbolFor(id)+(id.startsWith('tattoo_set')?'':'<img data-key="'+safe+'" data-step="0" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" src="'+url+'" onload="this.previousElementSibling.style.display=\'none\'" onerror="itemFallback(this)">')+'</span>'
 }
 const note=(url,name)=>'<p class="src"><a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a></p>'
 function render(){
 $('nav').innerHTML=[[0,'Главная',0],[7,'Карта',7],[4,'Прокачка',1],[2,'Бизнес',2],[3,'Вики',3]].map(([i,n,k])=>'<button class="'+(i===page||i===3&&[5,6].includes(page)?'on':'')+'" onclick="'+(i===3?'openWiki(0)':i===7?'openWiki(2)':'go('+i+')')+'">'+icon(k)+n+'</button>').join('')
-v.innerHTML=[home,tracker,business,wiki,progression,garage,arsenal,city,alertPanel][page]();tick();online();pins();if(page===8)syncAlerts()}
+v.innerHTML=[home,tracker,business,wiki,progression,garage,arsenal,city,alertPanel][page]();tick();online();pins();if(page===4){const strip=$(".strip");strip.scrollLeft=strip.querySelector(".on").offsetLeft-strip.offsetLeft-strip.clientWidth/2+60;document.querySelectorAll(".web").forEach(e=>e.scrollLeft=(e.scrollWidth-e.clientWidth)/2)}if(page===8)syncAlerts()}
 function city(){return '<h2>Карта</h2><section id="atlas">'+maps()+'</section>'+summaryPlaces()}
 function summaryPlaces(){return '<details><summary>Сводка по зданиям</summary><small>Точки из таблицы '+credit+'</small>'+areas.map(([n,e,c])=>'<div class="line"><span>'+esc(n)+' · '+esc(e)+'</span><b>'+c+'</b></div>').join('')+'</details>'}
 function home(){let n=next();return `<section class="splash"><img src="${shots[5][1]}" alt="" fetchpriority="high"><h1>Лути-Бей<span>.</span></h1><input type="search" aria-label="Поиск по игре" placeholder="Предмет, машина, ключ или место…" oninput="globalFind(this.value)"></section><div id="hits"></div>
 ${n?'<button class="line spot" onclick="go(2)">'+esc(n.name)+'<b data-end="'+n.end+'"></b></button>':''}
 <div class="launch">${[['Карта',9,'openWiki(2)'],['Прокачка',4,'go(4)'],['Оружие',7,'go(6)'],['Транспорт',1,'go(5)'],['Плантация',8,'prod=0;go(2)'],['Лаборатория',3,'prod=1;go(2)']].map(([n,k,a])=>'<button class="tile" onclick="'+a+'"><img alt="" src="'+shots[k][1]+'"><span>'+n+' ↗</span></button>').join('')}</div>
-<div class="row"><button class="btn" onclick="openWiki(1)">Все предметы →</button><div id="wipeBox">${wipeBlock()}</div></div><div class="card" id="live"></div>`}
+<div class="row"><button class="btn" onclick="openWiki(1)">Предметы</button><button class="pill" aria-label="Избранное" onclick="openWiki(4)">★ <span class="favCount">${favorites().length}</span></button><div id="wipeBox">${wipeBlock()}</div></div><div class="card" id="live"></div>`}
 function globalFind(q){
 let list=[],hit=x=>norm(x).includes(norm(q.trim())),add=(title,sub,action,id)=>list.push('<button class="spot line" onclick="'+action+'">'+(id?thumb(id):'')+'<b style="flex:1">'+esc(title)+'</b><small>'+esc(sub)+' ↗</small></button>')
 if(q.trim()){
@@ -338,23 +359,80 @@ db.forEach(([c,n,b],i)=>{if(hit(n+' '+b))add(n,'Гайд','articleOpen('+i+')')}
 }
 $('#hits').innerHTML=list.slice(0,12).join('')||(q.trim()?'<p>Совпадений нет. Попробуй часть названия.</p>':'')}
 function articleOpen(i){openWiki(0);filter=db[i][1];render();$('#list details').open=true}
-function progression(){return '<h2>Дерево Ленни</h2><p>Выбери цель, чтобы увидеть путь и оставшиеся расходы.</p><input type="search" placeholder="Поиск по всем веткам" value="'+esc(treeQuery)+'" oninput="treeQuery=this.value;document.getElementById(\'branches\').innerHTML=branches()"><div class="tools">'+[6,4,1,5,2,0,3,7].map(i=>'<button class="pill '+(i===branch?'on':'')+'" onclick="branch='+i+';treeQuery=\'\';render()">'+sections[i]+'</button>').join('')+'</div><div id="branches">'+branches()+'</div>'+note('https://robrunwiki.com/shipments/','ROB RUN Wiki · условия и цены исследований') }
-function nodeBtn(x){return `<button class="node" onclick="research('${x[0]}')">${thumb(x[0])}<span><b>${esc(x[1])}</b><small>${learned(x[0])?'✓ Изучено':'Исследование · '+cash(x[3])}</small></span><i>T${x[5]}</i></button>`}
-function branches(){if(treeQuery.trim())return tree.filter(x=>norm(x[1]).includes(norm(treeQuery.trim()))).map(nodeBtn).join('')||'<p>Нет совпадений</p>'
-let a=tree.filter(x=>x[2]===branch)
-function children(id){let sub=a.filter(x=>x[7]===id);return sub.length?'<div class="twigs">'+sub.map(x=>nodeBtn(x)+children(x[0])).join('')+'</div>':''}
-return '<div class="branches">'+a.filter(x=>!a.some(y=>y[0]===x[7])).map(x=>'<section>'+nodeBtn(x)+children(x[0])+'</section>').join('')+'</div>'}
-function mark(id){let done=new Set(Array.isArray(d.done)?d.done:[]);if(done.has(id)){tree.filter(x=>chain(x[0]).includes(id)).forEach(x=>done.delete(x[0]))}else chain(id).forEach(i=>done.add(i));d.done=[...done];save();research(id)}
-function research(id){let path=chain(id).map(lookup),x=lookup(id),sum=path.filter(a=>!learned(a[0])).reduce((s,a)=>s+a[3],0)
-pop(esc(x[1]),`<p>${sections[x[2]]} · Тир ${Math.max(...path.map(a=>a[5]))} · Срок от ${Math.max(...path.map(a=>a[6]))} лет</p>${path.map((a,i)=>'<div class="line minirow">'+thumb(a[0])+'<b>'+(learned(a[0])?'✓ ':i+1+'. ')+esc(a[1])+'</b><span>'+cash(a[3])+'</span></div>').join('')}<div class="mini">Осталось изучить <b class="green">${cash(sum)}</b><br>Покупка цели · ${cash(x[4])}</div><button type="button" class="btn primary" onclick="mark('${id}')">${learned(id)?'Снять отметку и зависимые':'Отметить весь путь изученным'}</button><p><small>Цены исследований могут меняться между серверами. Покупки промежуточных предметов в сумму не входят.</small></p>`);m.scrollTop=0}
+const book=new Map()
+for(const x of goods)book.set(x[6].split('/').at(-2),{name:x[0],item:x})
+for(const x of tree)book.set(x[0],{...book.get(x[0]),name:x[1],study:true})
+for(const p of poi)for(const [name,id] of [...p[5].map(([n,q,i])=>[n,i]),...p[6]])if(id&&!book.has(id))book.set(id,{name})
+for(const [id,name] of weapons)if(!book.has(id))book.set(id,{name})
+const favorites=()=>Array.isArray(d.fav)?d.fav.filter(id=>book.has(id)):[]
+function heart(id){
+ if(!book.has(id))return ''
+ const on=favorites().includes(id)
+ return `<button type="button" class="heart" data-fav="${esc(id)}" aria-label="Избранное" aria-pressed="${on}" onclick="toggleFav(this.dataset.fav)">${on?'★':'☆'}</button>`
+}
+function toggleFav(id){
+ const a=favorites(),on=!a.includes(id)
+ d.fav=on?[id,...a]:a.filter(i=>i!==id);storeCycles()
+ document.querySelectorAll('[data-fav]').forEach(el=>{if(el.dataset.fav===id)el.outerHTML=heart(id)})
+ document.querySelectorAll('.favCount').forEach(el=>el.textContent=d.fav.length)
+ if(mode===4&&page===3)render()
+ toast(on?'★ Добавлено в избранное':'Удалено из избранного')
+}
+function collection(){
+ return '<h2>Избранное</h2>'+(favorites().map(id=>`<div class="line"><button type="button" class="favrow" data-id="${esc(id)}" onclick="detail(this.dataset.id)">${thumb(id)}<b>${esc(book.get(id).name)}</b></button>${heart(id)}</div>`).join('')||'<p>Нажми ☆ на предмете, в изучениях или на карте.</p><button class="btn" onclick="openWiki(1)">Выбрать предметы</button>')+(d.stars?.length?'<h2>Гайды</h2>'+articles(d.stars.filter(i=>Number.isInteger(i)&&db[i])):'')
+}
+function detail(id){
+ let b=book.get(id)
+ if(b.study)return research(id)
+ const wi=weapons.findIndex(x=>x[0]===id);if(wi>=0)return gun(wi)
+ let a=b.item,spots=poi.map((p,i)=>[p,i]).filter(([p])=>p[6].some(x=>x[1]===id)||p[5].some(x=>x[2]===id))
+ pop(esc(b.name),`<div class="heroItem">${thumb(id)}${heart(id)}</div>`+(a?`<p>${esc([a[2],a[3]].filter(Boolean).join(' · '))}</p>${a[4]!=null?'<h3>Скупщик · '+cash(a[4])+(a[5]&&a[5]!=a[4]?' – '+cash(a[5]):'')+'</h3>':''}${note(a[6],'ROB RUN Wiki')}`:'')+(spots.length?'<h3>На карте</h3>'+spots.map(([p,i])=>`<button type="button" class="line spot" onclick="inspectSpot(${i})">${esc(p[3])} ↗</button>`).join(''):''))
+}
+let scaleTree=innerWidth<500?.83:1
+function progression(){
+ return `<div class="row"><h2>Изучения Ленни</h2><button class="pill" onclick="openWiki(4)">★ Избранное</button></div><input type="search" placeholder="Найти изучение во всех ветках" value="${esc(treeQuery)}" oninput="treeQuery=this.value;$('#branches').innerHTML=branches()"><div class="tools strip">${[6,4,1,5,2,0,3,7].map(i=>`<button class="pill ${i===branch?'on':''}" onclick="branch=${i};treeQuery='';render()">${sections[i]}</button>`).join('')}</div><div id="branches">${branches()}</div>`
+}
+function branches(){
+ if(treeQuery.trim())return tree.filter(x=>norm(x[1]).includes(norm(treeQuery.trim()))).map(x=>`<button class="node" onclick="research('${x[0]}')">${thumb(x[0])}${esc(x[1])} ${learned(x[0])?'✓':''}</button>`).join('')||'<p>Нет совпадений</p>'
+ const a=tree.filter(x=>x[2]===branch),n=a.filter(x=>learned(x[0])).length
+ return `<div class="row"><b>${sections[branch]} · ${n} / ${a.length}</b><div><button class="pill" onclick="zoomWeb(-1)">−</button> <button class="pill" onclick="zoomWeb(1)">＋</button></div></div><progress max="${a.length}" value="${n}"></progress><small>Выбери предмет и отметь изученные шаги</small>${a.filter(x=>!a.some(y=>y[0]===x[7])).sort((x,y)=>a.filter(z=>chain(z[0])[0]===y[0]).length-a.filter(z=>chain(z[0])[0]===x[0]).length).map(root=>web(root,a)).join('')}${note('https://robrunwiki.com/shipments/','ROB RUN Wiki')}`
+}
+function zoomWeb(i){scaleTree=Math.min(1.4,Math.max(.55,scaleTree+i*.15));document.querySelectorAll('.canvas').forEach(el=>el.style.zoom=scaleTree)}
+function web(root,a){
+ let leaf=0,rows=0,nodes='',lines=''
+ function walk(x,level){
+ const kids=a.filter(y=>y[7]===x[0]).map(y=>walk(y,level+1))
+ const cx=kids.length?(kids[0].cx+kids.at(-1).cx)/2:60+120*leaf++,cy=62+144*level,id=x[0],on=learned(id)
+ rows=Math.max(rows,level+1)
+ for(const k of kids)lines+=`<path d="M${cx} ${cy} V${cy+52} C${cx} ${cy+87},${k.cx} ${cy+57},${k.cx} ${cy+96} V${k.cy}" stroke="${k.on&&on?'#bcf65d':'#687082'}" />`
+ nodes+=`<button style="left:${cx-55}px;top:${cy-56}px" class="orb ${on?'lit':''}" onclick="research('${id}')">${thumb(id)}<b>${esc(x[1])}</b><small>${on?'✓ Изучено':cash(x[3])}</small></button>`
+ return {cx,cy,on}
+ }
+ walk(root,0)
+ return `<div class="web"><div class="canvas" style="zoom:${scaleTree};width:${leaf*120}px;height:${rows*144-16}px"><svg width="100%" height="100%" fill="none" stroke-width="2">${lines}</svg>${nodes}</div></div>`
+}
+function mark(id,target,all=false){
+ let done=new Set(d.done||[])
+ if(all)chain(target).forEach(i=>done.add(i))
+ else if(done.has(id))done.delete(id);else done.add(id)
+ d.done=[...done];storeCycles()
+ const top=m.scrollTop,scrolls=[...document.querySelectorAll('.web')].map(e=>e.scrollLeft)
+ if(page===4){$('#branches').innerHTML=branches();document.querySelectorAll('.web').forEach((e,i)=>e.scrollLeft=scrolls[i])}
+ research(target);m.scrollTop=top
+}
+function research(id){
+ let path=chain(id).map(lookup),x=lookup(id),left=path.filter(a=>!learned(a[0])),sum=left.reduce((s,a)=>s+a[3],0)
+ pop(esc(x[1]),`<div class="heroItem">${thumb(id)}${heart(id)}</div><p>${sections[x[2]]} · Тир ${Math.max(...path.map(a=>a[5]))} · Срок от ${Math.max(...path.map(a=>a[6]))} лет</p><div class="row"><b>Путь · ${path.length-left.length} / ${path.length}</b><b class="green">${left.length?'Осталось '+cash(sum):'✓ Изучено'}</b></div><progress value="${path.length-left.length}" max="${path.length}"></progress>${path.map(a=>`<button class="line minirow step" type="button" aria-pressed="${learned(a[0])}" onclick="mark('${a[0]}','${id}')"><i>${learned(a[0])?'✓':''}</i>${thumb(a[0])}<b>${esc(a[1])}</b><span>${cash(a[3])}</span></button>`).join('')}<p>Покупка · ${cash(x[4])}</p>${left.length>1?`<button class="btn" type="button" onclick="mark('${id}','${id}',true)">Отметить весь путь</button>`:''}`)
+ m.scrollTop=0
+}
 function jumpTree(i){branch=i;treeQuery='';go(4)}
 function garage(){return `<h2>Транспорт</h2><div class="tools">${['По цене','По скорости','По грузам'].map((n,i)=>'<button class="pill '+(sortBy===i?'on':'')+'" onclick="sortBy='+i+';render()">'+n+'</button>').join('')}<button class="link" onclick="jumpTree(1)">Тюнинг ↗</button></div><div class="results">${cars.slice().sort((a,b)=>sortBy===1?b[1]-a[1]:sortBy===2?(parseInt(b[5])||0)-(parseInt(a[5])||0):lookup(a[0])[4]-lookup(b[0])[4]).map(([id,s,a,h,t,c])=>`<button class="item" onclick="vehicle('${id}')">${thumb(id)}<h3>${lookup(id)[1]}</h3><small>${a===null?'Вертолёт':'Скорость '+s+' · Грузы '+c}</small><div class="price">${cash(lookup(id)[4])}</div></button>`).join('')}</div>
 <details><summary>Аренда и служебные машины</summary><p>Fukurou Spark выдаётся в аренду до покупки личного транспорта. Багажник на 12 ячеек, одно грузовое место. Забери вещи до смены машины.</p><p>На смене доступны Longhorn Outrider и патрульная машина. Полицейский Longhorn Wild отличается от гражданского. В таблице вики у служебных версий по 42 ячейки и 12 грузовых мест.</p></details>${note('https://robrun.pro/ru/vehicles','ROBRUN.PRO · характеристики и модификации')}`}
-function vehicle(id){let [,s,a,h,t,c,seats,l]=cars.find(x=>x[0]===id);pop(lookup(id)[1],`${thumb(id)}<p>Поселение от уровня ${l} · ${seats?seats+' места':'Нужна вертолётная площадка'}</p>${[['Скорость',s],['Разгон',a],['Управляемость',h]].filter(x=>x[1]!==null).map(([k,v])=>k+' · '+v+'<progress max="100" value="'+v+'"></progress>').join('')}${seats?'<p>Багажник · '+t+' ячеек<br>Грузовые места · '+c+'</p><small>Стрелка показывает максимум после установки сумок или каркасов.</small>':''}<h3>Покупка · ${cash(lookup(id)[4])}</h3><button type="button" class="btn primary" onclick="research('${id}')">Путь у Ленни →</button>`)}
+function vehicle(id){let [,s,a,h,t,c,seats,l]=cars.find(x=>x[0]===id);pop(lookup(id)[1],`${thumb(id)}${heart(id)}<p>Поселение от уровня ${l} · ${seats?seats+' места':'Нужна вертолётная площадка'}</p>${[['Скорость',s],['Разгон',a],['Управляемость',h]].filter(x=>x[1]!==null).map(([k,v])=>k+' · '+v+'<progress max="100" value="'+v+'"></progress>').join('')}${seats?'<p>Багажник · '+t+' ячеек<br>Грузовые места · '+c+'</p><small>Стрелка показывает максимум после установки сумок или каркасов.</small>':''}<h3>Покупка · ${cash(lookup(id)[4])}</h3><button type="button" class="btn primary" onclick="research('${id}')">Путь у Ленни →</button>`)}
 const gLabels=['Урон','В голову','Темп','Магазин','Дальность','DPS']
 function arsenal(){return '<h2>Оружие</h2><input placeholder="Найти модель или Mk" value="'+esc(gunQuery)+'" oninput="gunQuery=this.value;document.getElementById(\'gunlist\').innerHTML=gunlist()"><div class="tools">'+['Название',...gLabels].map((n,i)=>'<button class="pill '+(gunSort===i+1?'on':'')+'" onclick="gunSort='+(i+1)+';render()">'+n+'</button>').join('')+'</div><div id="gunlist" class="results">'+gunlist()+'</div>'+note('https://robrunwiki.com/en/data/','ROB RUN Wiki · игровые характеристики 0.7.0') }
 function gunlist(){return weapons.filter(x=>norm(x[1]).includes(norm(gunQuery.trim()))).sort((a,b)=>gunSort===1?a[1].localeCompare(b[1]):+b[gunSort]-a[gunSort]).map(x=>'<button class="item" onclick="gun('+weapons.indexOf(x)+')">'+thumb(x[0])+'<h3>'+esc(x[1])+'</h3><small>Урон '+x[2]+' · Магазин '+x[5]+'</small><div class="price">'+(gunSort===1?'DPS '+x[7]:gLabels[gunSort-2]+' '+x[gunSort])+'</div></button>').join('')||'<p>Модель не найдена.</p>'}
-function gun(i){let x=weapons[i];pop(esc(x[1]),thumb(x[0])+'<small>Параметры в ROB RUN · версия 0.7.0</small>'+gLabels.map((s,j)=>'<div class="line">'+s+'<b>'+x[j+2]+['','',' / мин','',' м',''][j]+'</b></div>').join('')+'<p>Дальность дана для полного игрового урона. DPS — расчётное значение.</p>'+(lookup(x[0])?`<button type="button" class="btn primary" onclick="research('${x[0]}')">Путь у Ленни →</button>`:''))}
+function gun(i){let x=weapons[i];pop(esc(x[1]),thumb(x[0])+heart(x[0])+'<small>Параметры в ROB RUN · версия 0.7.0</small>'+gLabels.map((s,j)=>'<div class="line">'+s+'<b>'+x[j+2]+['','',' / мин','',' м',''][j]+'</b></div>').join('')+'<p>Дальность дана для полного игрового урона. DPS — расчётное значение.</p>'+(lookup(x[0])?`<button type="button" class="btn primary" onclick="research('${x[0]}')">Путь у Ленни →</button>`:''))}
 function business(){return '<div class="tools"><button class="pill '+(!prod?'on':'')+'" onclick="prod=0;go(2)">Плантация</button><button class="pill '+(prod?'on':'')+'" onclick="prod=1;go(2)">Химичка</button><button class="link" onclick="jumpTree(5)">Прокачка →</button></div>'+(prod?lab():farm())}
 function crops(){return `<div class="row"><h2>Плантация</h2><button class="btn primary" onclick="table()">+ Стол</button></div><div class="card"><h3>Полный стол · 7 кустов</h3><div class="line">Плантация + первый стол<b>$ 140 000</b></div><div class="line">Исследования с нуля<b>$ 180 000</b></div><p>Кусты оплачиваются отдельно. Побеги продолжают расти, когда ты выходишь из игры. После созревания новый цикл ждёт сбора.</p><div class="fields"><label>Кусты<select id="bush" onchange="yieldCalc()"><option value="4000">Необычные</option><option value="6000">Эпические</option><option value="8000">Легендарные</option></select></label><label>Улучшения<select id="bits" onchange="yieldCalc()"><option value="0">Нет</option><option value="1">Вентилятор</option><option value="3">+ Насос</option><option value="7">+ УФ-лампа</option></select></label></div><div class="mini" id="profit">${yieldText(4000,0)}</div><small>За сбор обычно 2–4 пакета с куста. Расчёт без бонусов и задержек.</small></div>${articles([1,3,12,24])}${note('https://robrun.pro/ru/farm','ROBRUN.PRO · цикл и цены урожая')}`}
 function yieldText(price,bits){return slots([4000,6000,8000].map(x=>x===price?7:0))+'<b class="green">'+cash(price*14)+' – '+cash(price*28)+'</b> за '+clock(duration(bits))+' мин'}
@@ -372,8 +450,8 @@ for(let t of d.tables)delete t.sending
 stampTables()
 window.Telegram?.WebApp?.ready()
 window.Telegram?.WebApp?.expand()
-function route(){page=({farm:2,wiki:3,tracker:1,progress:4,cars:5,weapons:6,lab:2,items:3,areas:7,alerts:8,gallery:3})[new URLSearchParams(location.search).get('tab')]||0
-mode=Math.max(0,['wiki','items','areas','gallery'].indexOf(new URLSearchParams(location.search).get('tab')))
+function route(){page=({farm:2,wiki:3,tracker:1,progress:4,cars:5,weapons:6,lab:2,items:3,areas:7,alerts:8,gallery:3,favorites:3})[new URLSearchParams(location.search).get('tab')]||0
+mode=Math.max(0,['wiki','items','areas','gallery','favorites'].indexOf(new URLSearchParams(location.search).get('tab')))
 prod=Number(new URLSearchParams(location.search).get('tab')==='lab')
 if(typeof page!=='number')page=0
 render()}
