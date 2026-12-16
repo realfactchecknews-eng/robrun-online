@@ -239,6 +239,8 @@ dialog form:has(.formBody)>button[type=submit]{box-shadow:none;position:static;f
 #mapGoal:not(:empty){margin:0 0 10px}
 .scanCell{display:flex;gap:12px;align-items:center;margin:15px 0 6px;border-top:1px solid #373944;padding-top:12px}.scanCell canvas{width:60px;height:60px;border-radius:8px}.choices>span{grid-column:1/-1}
 .readyLine{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.readyLine button{color:var(--g)}#shelfMode{margin:12px 0;gap:5px}#shelfMode .pill{font-size:13px;padding:8px 10px}#goalLoot .qty b{font-size:12px}
+.tripPath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pin.tripPin i{background:var(--g);color:#171a1f}.stopRow{display:flex;align-items:center;gap:6px;border-bottom:1px solid #363943;padding:8px 0}.stopRow .favrow{flex:1;min-width:0;text-align:left}.stopRow small,.tip{display:block;font-size:12px;margin:4px 0}.tip:first-of-type{color:var(--g)}.stopRow .pill{flex:none;padding:7px}.stopRow span{overflow-wrap:anywhere}#tripBox:not(:empty){margin-bottom:10px}#tripBox label{display:flex;align-items:center;gap:12px}#tripBox select{min-width:0;flex:1}.myTitle{flex-wrap:wrap}#cloudButton{font-size:13px}#cloudInfo{display:block;margin:10px 0;color:var(--g)}
+@media(max-width:365px){.myTitle h2{font-size:17px}#cloudButton{font-size:12px;padding:3px}.myTitle .pill{font-size:12px;padding:6px}}
 </style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=11"></script>
 <header><button class="logo" onclick="go(0)">ROB<em>RUN</em> <small>APP</small></button><nav></nav><div class="row"><button aria-label="Напоминания" title="Напоминания" class="bell" onclick="go(8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M5 10a7 7 0 0114 0v5l2 3H3l2-3zM10 21h4"/></svg></button><button class="btn" onclick="go(1)">Журнал</button></div></header>
 <main><div id="view"></div><footer><div class="footTools"><button class="link" onclick="backup()">Копия данных</button><button class="link" onclick="credits()">Источники</button><a href="privacy.html">Приватность</a></div>Неофициальный помощник ROB RUN · <a href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">Telegram ↗</a></footer></main>
@@ -247,10 +249,10 @@ dialog form:has(.formBody)>button[type=submit]{box-shadow:none;position:static;f
 const $=s=>document.querySelector(s),v=$('#view'),m=$('#modal'),key='robrun-v1',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=n=>Math.round(n).toLocaleString('ru'),cash=n=>'$ '+fmt(n),date=t=>new Date(t).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),paths=['M3 10 12 3 21 10V21H15V14H9V21H3Z','M3 20V4M3 20H22M6 15L11 10 14 13 21 5','M12 22V12Q10 3 2 4Q2 14 12 12M12 16Q12 6 22 7Q22 17 12 16','M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21','M16 20V18Q16 14 9 14T2 18V20M9 10A4 4 0 1 1 9 2A4 4 0 1 1 9 10M17 3Q23 6 17 10M19 14Q23 15 22 20','M12 3V21M3 12H21','M5 12H20M14 6L20 12 14 18']
 paths[7]='M3 5L9 3 15 5 21 3V19L15 21 9 19 3 21ZM9 3V19M15 5V21'
 const icon=i=>'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>',tabs=['Штаб','Трекер','Ферма','Вики','Клан']
-let d={name:'Игрок',team:'',logs:[],tables:[],mates:[],stars:[]},page=0,toastId,cat='Все',filter='',period=0
+var cloudInitialized=false;let d={name:'Игрок',team:'',logs:[],tables:[],mates:[],stars:[]},page=0,toastId,cat='Все',filter='',period=0
 try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
 function toast(s){$('#msg').textContent=s;$('#msg').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('#msg').hidden=true,3600)}
-function save(){try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Нет доступа к хранилищу. Скачай копию данных.')}m.close();render()}
+function save(){try{localStorage.setItem(key,JSON.stringify(d));scheduleCloud()}catch{toast('Нет доступа к хранилищу. Скачай копию данных.')}m.close();render()}
 function go(i){
 if(m.open)m.close()
 if(i===9||i===10){tierFilter=-1;shopQuery='';stockFilter=false;readyOnly=false}page=i;if(i===2)pullCycles()
@@ -282,7 +284,7 @@ if(!mapId)opts.splice(1,0,'Мои ключи','Кусты','Для наборо�
 return `<div class="tools scroller">${atlas.map(([n],i)=>'<button class="pill '+(i===mapId?'on':'')+'" onclick="mapGo('+i+')">'+n+'</button>').join('')}</div>
 ${!mapId?'<button class="link" onclick="keysPanel()">Выбрать ключи</button>':''}<input type="search" aria-label="Найти точку" placeholder="Место, ключ или лут…" value="${esc(mapQuery)}" oninput="mapQuery=this.value;mapLimit=18;if(mapQuery.trim())layer='Все';pins();centerTabs()">
 <div class="tools" id="layers">${['Все',...opts].map(n=>'<button class="pill '+(n===layer?'on':'')+'" onclick="layer=this.textContent;mapLimit=18;pins()">'+n+'</button>').join('')}</div>
-<div id="mapGoal"></div><div class="viewport"><div class="plan" style="width:${zoom*100}%;aspect-ratio:${['1320/1020','1920/950','1','1','9/7'][mapId]}"><img src="${mapSrc(mapId)}" alt="${atlas[mapId][0]}" onload="this.parentNode.classList.add('loaded');pins()" onerror="this.parentNode.classList.add('loaded');this.parentNode.innerHTML='Карта недоступна. Выбери точку из списка.'"><div id="markers"></div></div></div>
+<div id="mapGoal"></div><div id="tripBox"></div><div class="viewport"><div class="plan" style="width:${zoom*100}%;aspect-ratio:${['1320/1020','1920/950','1','1','9/7'][mapId]}"><img src="${mapSrc(mapId)}" alt="${atlas[mapId][0]}" onload="this.parentNode.classList.add('loaded');pins()" onerror="this.parentNode.classList.add('loaded');this.parentNode.innerHTML='Карта недоступна. Выбери точку из списка.'"><div id="markers"></div></div></div>
 <div class="row"><small aria-live="polite" id="count"></small><div class="tools">${[1,2,3,5].map(x=>'<button class="pill '+(x===zoom?'on':'')+'" onclick="scalePlan('+x+')">'+x+'×</button>').join('')}</div></div>
 <small id="layerNote"></small><div id="spotlist"></div>`}
 function scalePlan(n){let el=$('.viewport'),a=(el.scrollLeft+el.clientWidth/2)/zoom,b=(el.scrollTop+el.clientHeight/2)/zoom;zoom=n;$('.plan').style.width=n*100+'%';el.scrollLeft=a*n-el.clientWidth/2;el.scrollTop=b*n-el.clientHeight/2;el.nextElementSibling.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===n+'×'));pins()}
@@ -300,6 +302,7 @@ $('#count').textContent='Точек: '+ids.length
 const goal=recipes[d.goal]
 $('#mapGoal').innerHTML=layer==='Моя цель'&&goal?`<button class="link" onclick="recipe(${goal.i})">${goal.name} · ${ratio(goal)}/${goal.parts.length} →</button><small>Возможная добыча</small>`:''
 $('#spotlist').innerHTML=spotRows(ids.slice(0,mapLimit))+(ids.length>mapLimit?'<button class="btn" onclick="mapLimit+=18;pins()">Ещё точки ↓</button>':!ids.length?(layer==='Моя цель'&&goal?(readyRecipe(goal)?'<p class="green">Все предметы собраны. Открой цель для списания.</p>':'<p>Для оставшихся предметов на этой карте нет точек.</p>'):layer==='Мои ключи'?'<button class="btn" onclick="keysPanel()">Выбрать ключи</button>':'<p>Совпадений нет. Измени запрос или слой.</p>'):'')
+routePanel(ids,goal,w,h)
 }
 function inspectSpot(i){
 if(m.open)m.close()
@@ -555,7 +558,7 @@ function stampTables(){
  }
  if(changed)storeCycles()
 }
-function storeCycles(){try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить таймер на устройстве')}}
+function storeCycles(){try{localStorage.setItem(key,JSON.stringify(d));if(cloudInitialized)scheduleCloud()}catch{toast('Не удалось сохранить таймер на устройстве')}}
 let workQueue=Promise.resolve()
 function cycles(payload){
  const job=workQueue.then(async()=>{
@@ -703,7 +706,7 @@ db.push(
 db.push(['Ферма','Кусты и урожай','Где найти куст, сколько он растёт и что приносит за цикл.',null,'farm'],['Сбыт','Грузы и перевозка','Что отвезти на базу и кому продать груз.',null,'cargo'],['Сбыт','Центр сбыта и точки продажи лута','Фургоны, районы и расчёт выручки.',null,'sales'],['Игрок','Бонусы соло','Известность одиночки в смешанном режиме и Solo.',null,'solo'])
 db.push(['База','Поселения, участки и бонусы районов','Аренда, владение, стоимость документов и бонусы соседних построек.',null,'towns'])
 function articles(ids){return ids.map(i=>{let [c,title,body,s]=db[i];return `<details><summary><span><small>${c}</small><br>${title}</span></summary><p>${body}</p>${db[i][4]?`<button class="btn primary" onclick="handbook('${db[i][4]}')">Подробнее →</button>`:''}<div class="tools"><button class="pill" onclick="star(${i},this)">${d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}</button>${c==='Ферма'?'<button class="pill" onclick="prod=0;go(2)">Таймеры →</button>':''}</div></details>`}).join('')||'<p>Ничего не найдено. Попробуй другую категорию.</p>'}
-function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else d.stars.push(i);try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить')}if(mode===4&&page===3)render();else el.textContent=d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}
+function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else d.stars.push(i);try{localStorage.setItem(key,JSON.stringify(d))}catch{toast('Не удалось сохранить')}if(mode===4&&page===3)render();if(page===12)drawBasket();else el.textContent=d.stars.includes(i)?'★ В избранном':'☆ Сохранить'}
 function wikiMatches(){return articles(db.map((_,i)=>i).filter(i=>(cat==='Все'||cat===db[i][0]||cat==='Избранное'&&d.stars.includes(i))&&db[i].join(' ').toLowerCase().replaceAll('ё','е').includes(filter.trim().toLowerCase().replaceAll('ё','е'))))}
 function guides(){return `<button class="townEntry" onclick="towns()">${thumb('settlement_sale_1')}<span><b>Поселения</b><small>10 районов · аренда и бонусы</small></span><b>→</b></button><input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools scroller">${['Все','Ферма','Сбыт','База','Старт','Сервер','Игрок'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
 function backup(){pop('Копия данных','<p>Сохрани файл для переноса на другое устройство. Файл содержит журнал и сохранённые данные.</p><a class="btn primary" id="dl" download="robrun.json">Скачать JSON</a><label>Восстановить из копии<input id="restore" type="file" accept=".json"></label>');$('#dl').href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));$('#restore').onchange=async e=>{try{let file=e.target.files[0];if(file.size>5e6)throw Error();let x=JSON.parse(await file.text()),num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14,str=s=>typeof s==='string'&&s.length<100,valid=l=>[l.k,l.loss,l.inc,l.cost].every(num)
@@ -788,7 +791,7 @@ function toggleFav(id){
  d.fav=on?[id,...a]:a.filter(i=>i!==id);storeCycles()
  document.querySelectorAll('[data-fav]').forEach(el=>{if(el.dataset.fav===id)el.outerHTML=heart(id)})
  document.querySelectorAll('.favCount').forEach(el=>el.textContent=d.fav.length)
- if(mode===4&&page===3)render()
+ if(mode===4&&page===3)render();if(page===12)drawBasket()
  toast(on?'★ Добавлено в избранное':'Удалено из избранного')
 }
 function collection(){
@@ -1139,7 +1142,7 @@ function recipe(i){
  <p>${missing.length?'Осталось · '+missing.map(([id,n])=>esc(itemName(id))+' ×'+(n-owned(id))).join(', '):'Все предметы собраны'}</p>
  ${missing.length||r.paused?'':`<button type="button" class="btn primary wide" onclick="spend(${i})">Списать после ${trade?'обмена':'упаковки'}</button>`}
  ${coverage(missing)}
- ${missing.length&&poi.some(p=>missingAt(r,p).length)?`<button type="button" class="btn primary wide" onclick="hunt(${i})">${d.goal===i?'Где найти недостающее':'Выбрать целью и показать на карте'}</button>`:''}
+ ${missing.length&&poi.some(p=>missingAt(r,p).length)?`<button type="button" class="btn primary wide" onclick="hunt(${i})">${d.goal===i?'На карту и к маршруту':'Выбрать цель и открыть карту'}</button>`:''}
  <button type="button" class="btn wide" onclick="trackSet(${i})">${d.goal===i?'Открепить':'Закрепить на главной'}</button>
  ${trade?'<button type="button" class="link" onclick="openMotel()">Мотель Ленни →</button>':`<button type="button" class="link" onclick="research('${r.tier?'collection_upgrade_'+r.tier:'collection_table'}')">Изучение у Ленни →</button>`}`)
 }
@@ -1266,19 +1269,40 @@ function addLoot(id){
  if(entry)entry.q=Math.min(999,entry.q+1);else basket.push({id,q:1})
  drawBasket()
 }
+function recommendation(id,q){
+ const rows=linksFor(id)
+ const all=rows.reduce((sum,r)=>sum+r.parts.find(a=>a[0]===id)[1],0)
+ const goal=Math.min(q,Math.max(0,reserved(id)-owned(id)))
+ const need=Math.min(q,Math.max(0,all-owned(id)))
+ const value=book.get(id)?.item
+ const sellable=value?.[2]==='Ценности'&&value[4]>0&&!favorites().includes(id)
+ const keep=sellable?need:q
+ const reasons=[]
+ if(goal)reasons.push('Для цели ×'+goal)
+ if(need>goal)reasons.push('Для наборов и обменов ×'+(need-goal))
+ if(!sellable&&need<q)reasons.push(favorites().includes(id)?'В избранном':'Проверь назначение')
+ if(q>keep)reasons.push('Можно продать ×'+(q-keep))
+ return {keep,sale:(q-keep)*(value?.[4]||0),why:reasons.join(' · ')}
+}
 function drawBasket(){
  if(!$('#lootBasket'))return
- let total=0,unknown=0
+ let total=0,unknown=0,sale=0,units=0
  const rows=basket.map(({id,q},i)=>{
  const part=sets.flatMap(r=>r[1]).find(a=>a[0]===id)
- const price=book.get(id)?.item?.[4]??(part?part[2]/part[1]:null);if(price==null)unknown++;else total+=q*price
- return `<div class="part"><button class="favrow" onclick="detail('${id}')">${thumb(id)}<span>${esc(itemName(id))}<small style="display:block" class="green">${reserveText(id,q+owned(id))||(needed(id)?'Нужен для набора':price==null?'Цена неизвестна':cash(q*price))}</small></span></button><div class="qty"><button onclick="if(--basket[${i}].q===0)basket.splice(${i},1);drawBasket()">−</button><b>${q}</b><button onclick="addLoot('${id}')">+</button></div></div>`
+ const price=book.get(id)?.item?.[4]??(part?part[2]/part[1]:null)
+ if(price==null)unknown++;else total+=q*price
+ const tip=recommendation(id,q)
+ sale+=tip.sale;units+=tip.keep
+ return `<div class="part"><button class="favrow" onclick="detail('${id}')">${thumb(id)}<span>${esc(itemName(id))}<small class="tip">${tip.why}</small><small class="tip">${price==null?'Цена неизвестна':cash(q*price)}${tip.sale?' · к продаже '+cash(tip.sale):''}</small></span></button><div class="qty"><button onclick="if(--basket[${i}].q===0)basket.splice(${i},1);drawBasket()">−</button><b>${q}</b><button onclick="addLoot('${id}')">+</button></div></div>`
  }).join('')
- $('#lootBasket').innerHTML=basket.length?`<div class="card"><small>Базовая стоимость · без бонусов</small><h2>${cash(total)}</h2>${unknown?'Без цены · '+unknown:''}${rows}<button class="btn primary wide" onclick="bankLoot()">Добавить в запас</button></div>`:''
+ $('#lootBasket').innerHTML=basket.length?`<div class="card"><h3>Оставить или продать</h3><div class="gameStats"><div><small>Весь лут</small><b>${cash(total)}</b></div><div><small>К продаже</small><b class="green">${cash(sale)}</b></div></div><small>До бонусов. Учитываем запас и по одному экземпляру каждого доступного набора и обмена. Избранное сохраняем.${unknown?' Без цены · '+unknown:''}</small>${rows}<button class="btn primary wide" onclick="bankLoot()">Добавить всё в запас</button>${sale&&units?`<button class="btn wide" onclick="bankLoot(true)">Отложить только нужное · ${units} шт.</button>`:''}</div>`:''
 }
-function bankLoot(){
- if(basket.some(x=>owned(x.id)+x.q>999))return toast('Лимит 999 шт. на предмет. Проверь количество.')
- for(const x of basket)adjust(x.id,x.q);basket=[];refreshStock();toast('Запас обновлён')}
+function bankLoot(only=false){
+ const parts=basket.map(x=>only?recommendation(x.id,x.q).keep:x.q)
+ if(basket.some((x,i)=>owned(x.id)+parts[i]>999))return toast('Лимит 999 шт. на предмет. Проверь количество.')
+ basket.forEach((x,i)=>{if(parts[i])adjust(x.id,parts[i]);x.q-=parts[i]})
+ basket=basket.filter(x=>x.q);refreshStock();toast(only?'В списке остались предметы к продаже':'Запас обновлён')
+}
 function forgetShot(){shotVersion++;photoLoaded=true;snapshot?.close?.();snapshot=null;$('#scanEditor').hidden=true;$('#screenLoot').width=1;$('#uploadLoot').value='';$('#scanReview').innerHTML='';$('#scanHint').textContent=''}
 async function readShot(file){
  if(!file)return
@@ -1422,7 +1446,7 @@ function myPanel(){
  const target=recipes.find(r=>r.i===d.goal)||recipes.filter(r=>!r.paused&&started(r)).sort((a,b)=>ratio(b)/b.parts.length-ratio(a)/a.parts.length)[0]
  const ready=d.tables.filter(t=>t.end<=Date.now()).length
  const live=d.tables.slice().sort((a,b)=>a.end-b.end)
- return `<div class="myTitle"><h2>Моя игра</h2>${stockLink()}</div>
+ return `<div class="myTitle"><h2>Моя игра</h2><button class="link" id="cloudButton" aria-label="Синхронизация устройств" onclick="cloudMenu()">${deviceStatus()}</button>${stockLink()}</div>
  <div class="myGrid"><div id="wipeBox">${wipeBlock()}</div>
  ${live.length?`<button class="quickStat" onclick="prod=0;go(2)"><small>Плантация · <span id="readyNow">${ready}</span> из ${live.length} готовы</small>${live.slice(0,3).map(t=>`<div class="row"><span>${esc(t.name)}</span><b data-end="${t.end}"></b></div>`).join('')}</button>`:''}
  ${target?`<button class="quickStat" onclick="recipe(${target.i})"><small>${target.tier===4?'Бартер':'Коллекция'} · ${ratio(target)}/${target.parts.length}</small><div class="row"><b>${target.name}</b><span class="green">${target.price?cash(target.price):'→'}</span></div><progress max="${target.parts.length}" value="${ratio(target)}"></progress></button>`:''}
@@ -1463,7 +1487,7 @@ function missingAt(r,p){return r&&r.parts.filter(([id,n])=>owned(id)<n&&p[6].som
 function hunt(i){
  const ix=poi.findIndex(p=>missingAt(recipes[i],p).length)
  if(ix<0)return
- d.goal=i;storeCycles();mapId=poi[ix][0];mapQuery='';layer='Моя цель';zoom=1;mapLimit=18;go(7)
+ d.goal=i;trip={active:false,goal:i,start:-1,seen:[]};storeCycles();mapId=poi[ix][0];mapQuery='';layer='Моя цель';zoom=1;mapLimit=18;go(7)
 }
 
 const possibleLoot={
@@ -1529,5 +1553,167 @@ function wipeKey(rows){
 }
 function wipeLabel(){return 'Вайп'+(d.server?' · '+d.server:'')}
 
-route();pullCycles()
+let trip={goal:null,active:false,start:-1,seen:[]}
+function newTrip(){trip={goal:d.goal,active:true,start:-1,seen:[]};pins()}
+function tripStop(i){
+ trip.seen.push(i);trip.start=i;pins()
+}
+function stopsFor(ids,goal){
+ const left=new Set(goal.parts.filter(([k,n])=>owned(k)<n).map(x=>x[0]))
+ let last=trip.start,stops=[]
+ const candidates=ids.filter(i=>!trip.seen.includes(i))
+ while(left.size){
+ let best=-1,score=-Infinity,covered
+ for(const i of candidates){
+ const p=poi[i],found=missingAt(goal,p).map(a=>a[0]).filter(k=>left.has(k))
+ if(!found.length)continue
+ const dist=last<0?0:Math.hypot((poi[last][1]-p[1])*1.3,poi[last][2]-p[2])
+ const value=(last===i?1000:0)+found.length*130+found.filter(k=>!inferred(k,i)).length*35+(hasKey(i)?20:0)-dist
+ if(value>score){best=i;score=value;covered=found}
+ }
+ if(best<0)break
+ stops.push(best);last=best;covered.forEach(k=>left.delete(k))
+ }
+ const main=stops.length
+ while(stops.length<main+2&&main){
+ const rest=candidates.filter(i=>!stops.includes(i))
+ if(!rest.length)break
+ const cost=i=>Math.hypot((poi[last][1]-poi[i][1])*1.3,poi[last][2]-poi[i][2])-(hasKey(i)?10:0)
+ last=rest.sort((a,b)=>cost(a)-cost(b))[0];stops.push(last)
+ }
+ return {stops,main,left:[...left]}
+}
+function routePanel(ids,goal,w,h){
+ const box=$('#tripBox')
+ box.innerHTML=''
+ if(!goal||layer!=='Моя цель')return
+ if(trip.goal!==d.goal)trip={active:false,goal:d.goal,start:-1,seen:[]}
+ if(!trip.active){
+ if(ids.length)box.innerHTML='<button class="btn primary wide" onclick="newTrip()">Построить маршрут</button>'
+ return
+ }
+ const {stops,left,main}=stopsFor(ids,goal)
+ const choices=poi.map((p,i)=>p[0]===mapId&&(p[6].length||i===trip.start)?`<option value="${i}" ${trip.start===i?'selected':''}>${esc(p[3])} · ${esc(p[4].split(' · ')[0])}</option>`:'').join('')
+ $('#layerNote').textContent='Линия показывает порядок остановок по прямой. Дороги и наличие лута не проверяются.'
+ const pos=i=>[Math.max(16,Math.min(w-16,w*poi[i][1]/100)),Math.max(16,Math.min(h-16,h*poi[i][2]/100))]
+ const path=[trip.start,...stops].filter(i=>i>=0).map(i=>pos(i).join(',')).join(' ')
+ if($('#markers')&&stops.length)$('#markers').innerHTML=`<svg class="tripPath" viewBox="0 0 ${w} ${h}"><polyline points="${path}" fill="none" stroke="#181923" stroke-width="6"/><polyline points="${path}" fill="none" stroke="#c7fe51" stroke-width="3" stroke-dasharray="6 3"/></svg>`+[...new Set([...stops,trip.start])].filter(i=>i>=0).map(i=>{
+ const [x,y]=pos(i)
+ return `<button class="pin building tripPin" aria-label="${esc(poi[i][3])}" style="left:${x}px;top:${y}px" onclick="inspectSpot(${i})">${sign(i)}<i>${stops.includes(i)?stops.indexOf(i)+1:'A'}</i></button>`
+ }).join('')
+ box.innerHTML=`<div class="row"><b>Основные · ${main}${stops.length>main?'　Запасные · '+(stops.length-main):''}</b><button class="link" onclick="trip.active=false;pins()">Все места</button></div><label>Старт<select onchange="trip.start=Number(this.value);pins()"><option value="-1">Автовыбор</option>${choices}</select></label>`
+ $('#spotlist').innerHTML=stops.map((i,n)=>`<div class="stopRow"><button class="favrow" onclick="inspectSpot(${i})"><b class="green">${n+1}</b>${sign(i)}<span>${esc(poi[i][3])}<small>${n>=main?'Запасная точка · ':''}${missingAt(goal,poi[i]).map(([k,q])=>esc(itemName(k))+' ×'+(q-owned(k))+sourceNote(k,i)).join(', ')}</small><small>${poi[i][5].some(isKey)?hasKey(i)?'Есть совпадение по ключам':'Проверь ключи':''}</small></span></button><button class="pill" onclick="tripStop(${i})">Проверил</button></div>`).join('')+
+ (left.length?'<p>Без доступных точек · '+left.map(k=>esc(itemName(k))).join(', ')+'</p>':!stops.length?'<p class="green">Все предметы собраны</p>':'')+
+ (trip.seen.length?'<button class="link" onclick="newTrip()">Сбросить посещения · '+trip.seen.length+'</button>':'')
+}
+const syncPref='robrun-sync-v1'
+let connection=null,cloudBusy=false,cloudPending=null,cloudTimer,cloudMsg=''
+try{connection=JSON.parse(localStorage.getItem(syncPref))}catch{}
+function captureProgress(){
+ return {stock:Object.fromEntries(stockIds().sort().map(k=>[k,owned(k)])),done:(d.done||[]).filter(k=>lookup(k)),fav:favorites(),keys:(d.keys||[]).filter(k=>book.has(k)),goal:recipes[d.goal]?.i??null}
+}
+function deviceStatus(){
+ return !tg?.initData?'Устройства':cloudBusy?'Связь…':cloudPending?'Выбор версии':cloudMsg?'Повторить':connection?'Синхр. ✓':'Синхронизация'
+}
+function paintCloud(){
+ if($('#cloudButton'))$('#cloudButton').textContent=deviceStatus()
+ if($('#cloudInfo'))$('#cloudInfo').textContent=cloudMsg|| (cloudBusy?'Обмен данными…':connection?'Включено · '+date(connection.at):'Данные только на этом устройстве')
+}
+function rememberCloud(s){
+ connection=s?{uid:s.uid,rev:s.rev,base:JSON.stringify(s.data),at:Date.now()}:null
+ if(connection)localStorage.setItem(syncPref,JSON.stringify(connection));else localStorage.removeItem(syncPref)
+ cloudPending=null;cloudMsg='';paintCloud()
+}
+function cloudMenu(){
+ if(!tg?.initData)return pop('Устройства','<p>На ПК и телефоне открой Mini App в одном аккаунте Telegram. В «Моя игра» включи синхронизацию на каждом устройстве.</p><p>Чтобы перенести запас с сайта, скачай копию здесь и восстанови её в Mini App до подключения.</p><button class="btn wide" type="button" onclick="backup()">Копия данных</button><a class="btn primary wide" href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">Открыть бота</a>')
+ if(cloudPending)return compareCloud()
+ pop('Синхронизация',`<small id="cloudInfo"></small><p>На сервере приложения под твоим Telegram ID будут храниться запас, цель, изучения, ключи и избранное. Открой Mini App на втором устройстве и включи синхронизацию там.</p><p>Журнал и снимки сюда не входят. Напоминания работают отдельно.</p>
+ <button type="button" class="btn primary wide" onclick="cloudRun('connect')">${connection?'Обновить сейчас':'Включить на устройстве'}</button>
+ ${connection?'<button type="button" class="btn wide" onclick="disconnectCloud()">Отключить на устройстве</button><button type="button" class="link danger" onclick="clearCloud()">Удалить облачную копию</button>':''}`)
+ paintCloud()
+}
+function disconnectCloud(){
+ if(cloudBusy)return
+ rememberCloud(null);m.close();toast('Данные на устройстве сохранены')
+}
+function clearCloud(){
+ if(cloudBusy)return
+ pop('Удалить копию с сервера?','<p>Другие устройства перестанут синхронизироваться. Локальные записи и напоминания сохранятся.</p>',()=>cloudRun('delete'),'Удалить')
+}
+function compareCloud(){
+ const {data,updated}=cloudPending
+ const summary=p=>`Запас · ${Object.values(p.stock).reduce((a,b)=>a+b,0)} шт. · Изучено ${p.done.length} · Избранное ${p.fav.length} · Ключи ${p.keys.length}<br>Цель · ${recipes[p.goal]?.name||'нет'}`
+ const here=captureProgress()
+ const changes=[...new Set([...Object.keys(here.stock),...Object.keys(data.stock)])].filter(k=>here.stock[k]!==data.stock[k])
+ pop('Две версии прогресса',`<h3>На устройстве</h3><small>${summary(here)}</small><h3>На сервере · ${date(updated*1000)}</h3><small>${summary(data)}</small>
+ ${changes.length?`<details><summary>Различия в запасе · ${changes.length}</summary>${changes.map(k=>`<div class="line">${esc(itemName(k))}<b>${here.stock[k]||0} → ${data.stock[k]||0}</b></div>`).join('')}</details>`:''}
+ <p>При объединении берём большее количество каждого предмета, объединяем отметки и сохраняем местную цель, если она есть.</p>
+ <button type="button" class="btn primary wide" onclick="cloudRun('merge')">Объединить</button>
+ <button type="button" class="btn wide" onclick="cloudRun('download')">Заменить местные данные серверными</button>
+ <button type="button" class="btn wide" onclick="cloudRun('upload')">Заменить серверные местными</button>
+ <button type="button" class="link" onclick="disconnectCloud()">Отключить синхронизацию</button>`)
+}
+function mergeCloud(a,b){
+ const out={...a,stock:{...a.stock},goal:a.goal??b.goal}
+ for(const [k,n] of Object.entries(b.stock))out.stock[k]=Math.max(n,a.stock[k]||0)
+ for(const k of ['fav','done','keys'])out[k]=[...new Set([...a[k],...b[k]])]
+ return out
+}
+function scheduleCloud(){
+ if(!connection||!tg?.initData||cloudPending)return
+ clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudRun('save'),650)
+}
+async function cloudRun(mode='poll'){
+ const auto=mode==='poll'||mode==='save'
+ if(!tg?.initData||cloudBusy||auto&&(!connection||cloudPending))return
+ if(auto&&connection&&localStorage.getItem(syncPref)!==JSON.stringify(connection)){
+ cloudMsg='Другая вкладка изменила данные. Переоткрой приложение.';paintCloud();return
+ }
+ const here=captureProgress(),initial=JSON.stringify(here)
+ if(mode==='save'&&connection.base===initial)return
+ if(mode==='poll'&&(document.hidden||m.open))return
+ cloudBusy=true;cloudMsg='';paintCloud()
+ try{
+ async function request(action,base,data){
+ const res=await fetch(service+'/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auth:tg.initData,action,uid:base?.uid,rev:base?.rev,data}),signal:AbortSignal.timeout(11000)})
+ if(!res.ok&&res.status!==409)throw Error(res.status)
+ const x=await res.json()
+ if((connection||cloudPending)&&x.uid!==(connection||cloudPending).uid)throw Error('account')
+ if(res.status===409){if(x.data)cloudPending=x;else rememberCloud(null);throw Error('changed')}
+ return x
+ }
+ if(mode==='delete'){
+ await request('delete',connection);rememberCloud(null);m.close();toast('Облачная копия удалена');return
+ }
+ let state=cloudPending||await request('read')
+ if(connection&&!state.data){rememberCloud(null);toast('Копия удалена. Синхронизация отключена');return}
+ if(!state.data||mode==='upload'||mode==='merge'||connection&&state.rev===connection.rev&&connection.base!==initial){
+ const payload=mode==='merge'?mergeCloud(here,state.data):here
+ state=await request('write',state,payload)
+ }else if(JSON.stringify(state.data)!==initial&&mode!=='download'&&(!connection||initial!==connection.base)){
+ cloudPending=state;if(!auto)compareCloud();else toast('Две версии прогресса. Выбери на главной.');return
+ }
+ if(JSON.stringify(state.data)!==initial){
+ if(JSON.stringify(captureProgress())!==initial||auto&&m.open){cloudPending=state;return}
+ Object.assign(d,state.data);if(d.goal===null)delete d.goal
+ localStorage.setItem(key,JSON.stringify(d))
+ if(!auto)m.close()
+ if(page===7&&$('#atlas')){$('#atlas').innerHTML=maps();pins()}
+ else if(page===12)refreshStock()
+ else if([0,3,4,9,10].includes(page)&&!document.activeElement?.matches('input,textarea'))render()
+ }
+ rememberCloud(state)
+ if(!auto){m.close();toast('Прогресс синхронизирован')}
+ if(connection.base!==JSON.stringify(captureProgress()))scheduleCloud()
+ }catch(e){
+ cloudMsg=e.message==='401'?'Переоткрой Mini App из Telegram':e.message==='account'?'Другой аккаунт Telegram. Отключи синхронизацию.':e.message==='changed'?'Прогресс изменился. Проверь версии.':'Нет синхронизации. Проверь соединение и повтори.'
+ if(!auto){if(cloudPending)compareCloud();else if(!$('#cloudInfo'))toast(cloudMsg)}
+ }finally{cloudBusy=false;paintCloud()}
+}
+setInterval(()=>cloudRun(),30000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudRun()})
+
+cloudInitialized=true
+route();pullCycles();cloudRun()
+
 </script></html>
