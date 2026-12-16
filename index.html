@@ -229,7 +229,15 @@ dialog form:has(.formBody)>button[type=submit]{box-shadow:none;position:static;f
 .chosen{min-height:40px}
 @media(max-width:520px){.fastLinks button{font-size:12px;padding:8px 0}.fastLinks{gap:4px}.fastLinks .thumb{height:43px;width:48px}.dash{grid-template-columns:1fr 1fr}.myGrid{grid-template-columns:1fr}.quickStat{padding:10px}.part .favrow{gap:4px}}
 @media(max-width:355px){.fastLinks button{font-size:11px}.part .thumb{width:26px;height:26px}}
-.dash{grid-template-columns:1fr 1fr}.fastLinks button{overflow-wrap:anywhere}.recipe .lootIcons{min-height:48px}.pin i{pointer-events:none}.recipe .green:empty{display:none}.myGrid #wipeBox button{border-radius:14px}.scanReview .choices .thumb{width:100%}#uploadLoot[hidden]{display:none}</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=11"></script>
+.dash{grid-template-columns:1fr 1fr}.fastLinks button{overflow-wrap:anywhere}.recipe .lootIcons{min-height:48px}.pin i{pointer-events:none}.recipe .green:empty{display:none}.myGrid #wipeBox button{border-radius:14px}.scanReview .choices .thumb{width:100%}#uploadLoot[hidden]{display:none}.pin,.pin.building,.pin.multi{width:30px;height:30px;background:#11141bf7;border:1px solid #fff9;box-shadow:0 2px 5px #0009}
+.pin.building{border-color:#c5f85a}.pin.multi{border-color:#b9a6ff}.mapGlyph{width:23px;height:23px;display:grid;place-items:center;pointer-events:none;color:white;flex:none}
+.mapGlyph>*{grid-area:1/1;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.spot .mapGlyph{flex:0 0 31px;width:31px;height:31px;padding:3px;background:#11141b;border-radius:8px}
+.plan:not(.loaded):before{content:'Загрузка карты…';position:absolute;inset:0;display:grid;place-items:center;color:#ddd}
+.plan:not(.loaded) #markers{visibility:hidden}
+#mapGoal{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#mapGoal:not(:empty){margin:0 0 10px}
+</style><script src="guide.js?v=6"></script><script src="poi.js?v=1"></script><script src="data.js?v=11"></script>
 <header><button class="logo" onclick="go(0)">ROB<em>RUN</em> <small>APP</small></button><nav></nav><div class="row"><button aria-label="Напоминания" title="Напоминания" class="bell" onclick="go(8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M5 10a7 7 0 0114 0v5l2 3H3l2-3zM10 21h4"/></svg></button><button class="btn" onclick="go(1)">Журнал</button></div></header>
 <main><div id="view"></div><footer><div class="footTools"><button class="link" onclick="backup()">Копия данных</button><button class="link" onclick="credits()">Источники</button><a href="privacy.html">Приватность</a></div>Неофициальный помощник ROB RUN · <a href="https://t.me/robrunapp_bot" target="_blank" rel="noopener">Telegram ↗</a></footer></main>
 <dialog id="modal"></dialog><div hidden id="msg" role="status"></div>
@@ -262,19 +270,20 @@ const pointLayer=p=>p[6].length?'Здания':kinds[p[9]]||'Места'
 const isKey=x=>/ключ|карта/i.test(x[0])
 const norm=x=>x.toLowerCase().replaceAll('ё','е').replaceAll('лорейн','лорен')
 function matching(){
-return poi.map((p,i)=>i).filter(i=>{let p=poi[i];return p[0]===mapId&&(layer==='Все'||layer===pointLayer(p)||layer==='Мои ключи'&&hasKey(i)||layer==='Кусты'&&findBush.includes(i)||layer==='Для наборов'&&p[6].some(x=>needed(x[1]))||layer==='С ключами'&&p[5].some(isKey))&&norm([p[3],p[4],...p[5].map(x=>x[0]),...p[6].map(x=>x[0]),findBush.includes(i)?'кусты растущий куст':''].join(' ')).includes(norm(mapQuery.trim()))})}
-function mapGo(i){mapId=i;mapQuery='';layer=i?'Все':'Здания';zoom=1;mapLimit=18;$('#atlas').innerHTML=maps();centerTabs();pins()}
+return poi.map((p,i)=>i).filter(i=>{let p=poi[i];return p[0]===mapId&&(layer==='Все'||layer===pointLayer(p)||layer==='Мои ключи'&&hasKey(i)||layer==='Кусты'&&findBush.includes(i)||layer==='Моя цель'&&missingAt(recipes[d.goal],p)?.length||layer==='Для наборов'&&p[6].some(x=>needed(x[1]))||layer==='С ключами'&&p[5].some(isKey))&&norm([p[3],p[4],...p[5].map(x=>x[0]),...p[6].map(x=>x[0]),findBush.includes(i)?'кусты растущий куст':''].join(' ')).includes(norm(mapQuery.trim()))})}
+function mapGo(i){mapId=i;mapQuery='';layer=i?'Все':'Здания';zoom=1;mapLimit=18;if(!$('#atlas'))return go(7);$('#atlas').innerHTML=maps();centerTabs();pins()}
 function maps(){
 let opts=[...new Set(poi.filter(p=>p[0]===mapId).map(pointLayer))]
+if(recipes[d.goal])opts.unshift('Моя цель')
 if(!mapId)opts.splice(1,0,'Мои ключи','Кусты','Для наборов','С ключами')
 return `<div class="tools scroller">${atlas.map(([n],i)=>'<button class="pill '+(i===mapId?'on':'')+'" onclick="mapGo('+i+')">'+n+'</button>').join('')}</div>
-${!mapId?'<button class="link" onclick="keysPanel()">🔑 Выбрать ключи</button>':''}<input type="search" aria-label="Найти точку" placeholder="Место, ключ или лут…" value="${esc(mapQuery)}" oninput="mapQuery=this.value;mapLimit=18;if(mapQuery.trim())layer='Все';pins();centerTabs()">
+${!mapId?'<button class="link" onclick="keysPanel()">Выбрать ключи</button>':''}<input type="search" aria-label="Найти точку" placeholder="Место, ключ или лут…" value="${esc(mapQuery)}" oninput="mapQuery=this.value;mapLimit=18;if(mapQuery.trim())layer='Все';pins();centerTabs()">
 <div class="tools" id="layers">${['Все',...opts].map(n=>'<button class="pill '+(n===layer?'on':'')+'" onclick="layer=this.textContent;mapLimit=18;pins()">'+n+'</button>').join('')}</div>
-<div class="viewport"><div class="plan" style="width:${zoom*100}%;aspect-ratio:${['1320/1020','1920/950','1','1','9/7'][mapId]}"><img src="${mapSrc(mapId)}" alt="${atlas[mapId][0]}" onload="pins()" onerror="this.parentNode.innerHTML='Карта недоступна. Выбери точку из списка.'"><div id="markers"></div></div></div>
+<div id="mapGoal"></div><div class="viewport"><div class="plan" style="width:${zoom*100}%;aspect-ratio:${['1320/1020','1920/950','1','1','9/7'][mapId]}"><img src="${mapSrc(mapId)}" alt="${atlas[mapId][0]}" onload="this.parentNode.classList.add('loaded');pins()" onerror="this.parentNode.classList.add('loaded');this.parentNode.innerHTML='Карта недоступна. Выбери точку из списка.'"><div id="markers"></div></div></div>
 <div class="row"><small aria-live="polite" id="count"></small><div class="tools">${[1,2,3,5].map(x=>'<button class="pill '+(x===zoom?'on':'')+'" onclick="scalePlan('+x+')">'+x+'×</button>').join('')}</div></div>
 <small>${layer==='Мои ключи'?'Совпадает хотя бы один ключ. Проверь остальные условия в карточке.':layer==='Для наборов'?'Возможные находки, которых не хватает для бартера и коллекций.':'Число на метке показывает, сколько мест рядом.'}</small><div id="spotlist"></div>`}
 function scalePlan(n){let el=$('.viewport'),a=(el.scrollLeft+el.clientWidth/2)/zoom,b=(el.scrollTop+el.clientHeight/2)/zoom;zoom=n;$('.plan').style.width=n*100+'%';el.scrollLeft=a*n-el.clientWidth/2;el.scrollTop=b*n-el.clientHeight/2;el.nextElementSibling.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===n+'×'));pins()}
-function spotRows(ids){return ids.map(i=>'<button class="line spot" onclick="inspectSpot('+i+')"><span><b>'+esc(poi[i][3])+'</b><br><small>'+esc(poi[i][4])+'</small></span><small class="green">'+(poi[i][5].some(isKey)?'Ключи ':'')+'→</small></button>').join('')}
+function spotRows(ids){return ids.map(i=>'<button class="line spot" onclick="inspectSpot('+i+')">'+sign(i)+'<span style="flex:1"><b>'+esc(poi[i][3])+'</b><br><small>'+esc(layer==='Моя цель'?missingAt(recipes[d.goal],poi[i]).map(([id,n])=>itemName(id)+' ×'+(n-owned(id))).join(', '):poi[i][4])+'</small></span><small class="green">'+(poi[i][5].some(isKey)?'Ключи ':'')+'→</small></button>').join('')}
 function cluster(ids){pop('Выбери точку',spotRows(ids).replaceAll('<button ','<button type="button" '))}
 function pins(){
 let plan=$('.plan');if(!plan)return
@@ -284,6 +293,8 @@ for(let i of ids){let [,x,y]=poi[i],a=Math.max(16,Math.min(w-16,x*w/100)),b=Math
 if(near)near.ids.push(i);else groups.push({a,b,ids:[i]})}
 if($('#markers'))$('#markers').innerHTML=groups.map(({a,b,ids})=>{let i=ids[0],p=poi[i],multi=ids.length>1,txt=sign(i)+(multi?'<i>'+ids.length+'</i>':''),t=esc(ids.map(j=>poi[j][3]).join(', '));return '<button class="pin '+(multi?'multi':p[6].length?'building':'')+'" style="left:'+a+'px;top:'+b+'px" title="'+t+'" aria-label="'+t+'" onclick="'+(multi?'cluster(['+ids+'])':'inspectSpot('+i+')')+'">'+txt+'</button>'}).join('')
 $('#count').textContent='Точек: '+ids.length
+const goal=recipes[d.goal]
+$('#mapGoal').innerHTML=layer==='Моя цель'&&goal?`<button class="link" onclick="recipe(${goal.i})">${goal.name} · ${ratio(goal)}/${goal.parts.length} →</button><small>Возможная добыча</small>`:''
 $('#spotlist').innerHTML=spotRows(ids.slice(0,mapLimit))+(ids.length>mapLimit?'<button class="btn" onclick="mapLimit+=18;pins()">Ещё точки ↓</button>':!ids.length?(layer==='Мои ключи'?'<button class="btn" onclick="keysPanel()">Выбрать ключи</button>':'<p>Совпадений нет. Измени запрос или слой.</p>'):'')
 }
 function inspectSpot(i){
@@ -416,7 +427,7 @@ let ys=series.map(x=>x[1]),lo=Math.min(...ys),hi=Math.max(...ys),pts=ys.map((y,i
 let stale=snap.stale||Math.abs(Date.now()-Date.parse(snap.ts))>1200000
 $('#live').innerHTML='<div class="row"><div><small>STEAM / '+(stale?'АРХИВ':'В ИГРЕ')+'</small><div class="num">'+fmt(snap.players)+'</div></div><div><small>ПИК ЗА 24 Ч</small><div class="num green">'+(Number.isFinite(snap.peak24h)?fmt(snap.peak24h):'—')+'</div></div>'+(ys.length>1?'<svg class="wave" viewBox="0 0 320 60" role="img" aria-label="Онлайн Steam за сутки"><polygon points="0,60 '+pts+' 320,60" fill="#c4fc5015"/><polyline points="'+pts+'" fill="none" stroke="#c4fc50" stroke-width="2"/></svg>':'')+'</div><small>'+date(Date.parse(snap.ts))+' · </small>'+data
 }
-setInterval(online,60000);setInterval(()=>{if(page===11&&!document.hidden)showServers()},60000)
+setInterval(online,60000);setInterval(()=>{if(page===11&&!document.hidden)showServers(serverLimit)},60000)
 const tag=(i,s)=>'<div class="tag">'+icon(i)+s+'</div>',next=()=>d.tables.slice().sort((a,b)=>a.end-b.end)[0]
 const week=7*24*60*60*1000
 function startWipe(){d.wipe=Date.now()+week;d.server='';save()}
@@ -507,7 +518,7 @@ function clearItems(){
  query=group=rare=order='';limit=18;render()
 }
 function clearMap(){
- mapQuery='';layer='Все';zoom=1;mapLimit=18;$('#atlas').innerHTML=maps();centerTabs();pins()
+ mapQuery='';layer='Все';zoom=1;mapLimit=18;if(!$('#atlas'))return go(7);$('#atlas').innerHTML=maps();centerTabs();pins()
 }
 function wipeText(){let n=Math.ceil((d.wipe-Date.now())/60000);return !d.wipe?'Укажи дату вайпа своего штата':n<=0?'Срок истёк · обнови дату':Math.floor(n/1440)+' д '+Math.floor(n%1440/60)+' ч '+n%60+' мин'}
 function stats(logs){return logs.reduce((a,l)=>({net:a.net+l.inc-l.cost,k:a.k+l.k,loss:a.loss+l.loss,min:a.min+l.min}),{net:0,k:0,loss:0,min:0})}
@@ -596,7 +607,10 @@ function unlink(t){
 setInterval(pullCycles,15000)
 document.addEventListener('visibilitychange',pullCycles)
 window.addEventListener('focus',pullCycles)
-function tick(){if($("#wipe")){if(d.wipe<=Date.now())$("#wipeBox").innerHTML=wipeBlock();else $("#wipe").textContent=wipeText()}for(let el of document.querySelectorAll('[data-end]')){let n=Math.ceil((el.dataset.end-Date.now())/1000);el.textContent=n<=0?'Пора собирать':clock(n);el.classList.toggle('green',n<=0);let block=el.closest('[data-table]');if(block){let t=d.tables[+block.dataset.table];block.querySelector('progress').value=1-n/t.sec;block.querySelector('.collect').hidden=n>0;block.querySelector('.collect').style.display=n>0?'none':'inline-flex'}}}
+function tick(){
+ if($('#readyNow'))$('#readyNow').textContent=d.tables.filter(t=>t.end<=Date.now()).length
+ if($('#serverTime'))$('#serverTime').textContent=timeLeft(d.wipe)
+ if($("#wipe")){if(d.wipe<=Date.now())$("#wipeBox").innerHTML=wipeBlock();else $("#wipe").textContent=wipeText()}for(let el of document.querySelectorAll('[data-end]')){let n=Math.ceil((el.dataset.end-Date.now())/1000);el.textContent=n<=0?'Пора собирать':clock(n);el.classList.toggle('green',n<=0);let block=el.closest('[data-table]');if(block){let t=d.tables[+block.dataset.table];block.querySelector('progress').value=1-n/t.sec;block.querySelector('.collect').hidden=n>0;block.querySelector('.collect').style.display=n>0?'none':'inline-flex'}}}
 setInterval(tick,1000)
 function farm(){if(!d.tables.length)return crops();let hourly=d.tables.reduce((s,t)=>s+t.base*3*3600/t.sec,0)
 return `<div class="row"><h1>Моя <em>ферма</em></h1>${d.tables.length<6?'<button class="btn primary" onclick="table()">+ Стол</button>':''}</div>${topics()}<details><summary>Цикл, улучшения и цены</summary>${articles([0,1,2,12])}</details>
@@ -685,7 +699,7 @@ function star(i,el){if(d.stars.includes(i))d.stars=d.stars.filter(x=>x!==i);else
 function wikiMatches(){return articles(db.map((_,i)=>i).filter(i=>(cat==='Все'||cat===db[i][0]||cat==='Избранное'&&d.stars.includes(i))&&db[i].join(' ').toLowerCase().replaceAll('ё','е').includes(filter.trim().toLowerCase().replaceAll('ё','е'))))}
 function guides(){return `<button class="townEntry" onclick="towns()">${thumb('settlement_sale_1')}<span><b>Поселения</b><small>10 районов · аренда и бонусы</small></span><b>→</b></button><input type="search" placeholder="Поиск по статьям…" value="${esc(filter)}" oninput="filter=this.value;document.getElementById('list').innerHTML=wikiMatches()"><div class="tools scroller">${['Все','Ферма','Сбыт','База','Старт','Сервер','Игрок'].map(c=>`<button class="pill ${cat===c?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div><div id="list">${wikiMatches()}</div>`}
 function backup(){pop('Копия данных','<p>Сохрани файл для переноса на другое устройство. Файл содержит журнал и сохранённые данные.</p><a class="btn primary" id="dl" download="robrun.json">Скачать JSON</a><label>Восстановить из копии<input id="restore" type="file" accept=".json"></label>');$('#dl').href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));$('#restore').onchange=async e=>{try{let file=e.target.files[0];if(file.size>5e6)throw Error();let x=JSON.parse(await file.text()),num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e14,str=s=>typeof s==='string'&&s.length<100,valid=l=>[l.k,l.loss,l.inc,l.cost].every(num)
-if((x.done!==undefined&&(!Array.isArray(x.done)||!x.done.every(str)))||(x.wipe!==undefined&&!num(x.wipe))||(x.server!==undefined&&!str(x.server))||!str(x.name)||!str(x.team)||!x.mates.every(l=>valid(l)&&str(l.name))||!x.logs.every(l=>valid(l)&&num(l.time)&&num(l.min)&&str(l.note))||!x.stars.every(num)||x.tables.length>6||!x.tables.every(t=>str(t.name)&&[t.end,t.start,t.sec,t.base,t.bits].every(num)&&Array.isArray(t.counts)&&t.counts.length===3&&t.counts.every(n=>Number.isInteger(n)&&n>=0)&&t.counts.reduce((a,b)=>a+b,0)>0&&t.counts.reduce((a,b)=>a+b,0)<=7))throw Error();m.close();pop('Заменить данные?','<p>В копии '+x.logs.length+' сесс. и '+x.tables.length+' стол. Текущие записи будут заменены.</p>',()=>{d=x;stampTables();save()},'Восстановить')}catch{toast('Не удалось прочитать файл');m.close()}}}
+if((x.stock!==undefined&&(!x.stock||typeof x.stock!=='object'||Array.isArray(x.stock)||!Object.values(x.stock).every(n=>num(n)&&n<=999)))||[x.fav,x.keys].some(a=>a!==undefined&&(!Array.isArray(a)||!a.every(str)))||(x.goal!==undefined&&(!num(x.goal)||!recipes[x.goal]))||(x.done!==undefined&&(!Array.isArray(x.done)||!x.done.every(str)))||(x.wipe!==undefined&&!num(x.wipe))||(x.server!==undefined&&!str(x.server))||!str(x.name)||!str(x.team)||!x.mates.every(l=>valid(l)&&str(l.name))||!x.logs.every(l=>valid(l)&&num(l.time)&&num(l.min)&&str(l.note))||!x.stars.every(num)||x.tables.length>6||!x.tables.every(t=>str(t.name)&&[t.end,t.start,t.sec,t.base,t.bits].every(num)&&Array.isArray(t.counts)&&t.counts.length===3&&t.counts.every(n=>Number.isInteger(n)&&n>=0)&&t.counts.reduce((a,b)=>a+b,0)>0&&t.counts.reduce((a,b)=>a+b,0)<=7))throw Error();m.close();pop('Заменить данные?','<p>В копии '+x.logs.length+' сесс. и '+x.tables.length+' стол. Текущие записи будут заменены.</p>',()=>{d=x;stampTables();save()},'Восстановить')}catch{toast('Не удалось прочитать файл');m.close()}}}
 const sections=['Документы','Транспорт','Строительство','Мебель','Оружие','Производство','Экипировка','Гаджеты']
 const cars=[
 ['longhorn_van',30,20,30,'48 → 84','6 → 12',4,1],['fukurou_tensa',30,40,30,'12 → 30','1 → 3',4,1],['longhorn_titan',55,45,60,'36 → 72','6 → 8',4,2],['royal_e',62,70,50,'18 → 36','2 → 4',4,2],['royal_j',65,85,60,'36 → 90','4 → 8',4,3],['longhorn_wild',75,90,20,'18 → 36','1 → 3',4,3],['buletti_soltempra',90,95,40,'12 → 30','0',2,3],['romanov_r8',75,null,30,'—','—',null,3]]
@@ -724,9 +738,12 @@ ${myPanel()}${quickNav()}
 <div class="dash"><button class="btn" onclick="openWiki(1)">Предметы <b>${goods.length}</b></button><button class="btn" aria-label="Избранное" onclick="openWiki(4)">Избранное <b class="favCount">${favorites().length}</b></button></div><div class="card" id="live"></div>`}
 function globalFind(q){
 q=q.trim()
-let list=[],hit=x=>norm(x).includes(norm(q.trim())),add=(title,sub,action,id)=>list.push('<button class="spot line" onclick="'+action+'">'+(id?thumb(id):'')+'<b style="flex:1">'+esc(title)+'</b><small>'+esc(sub)+' ↗</small></button>')
+let list=[],hit=x=>norm(x).includes(norm(q.trim())),rank=t=>norm(t)===norm(q)?0:norm(t).startsWith(norm(q))?1:hit(t)?2:3,add=(title,sub,action,id)=>list.push([rank(title),action,'<button class="spot line" onclick="'+action+'">'+(id?thumb(id):'')+'<b style="flex:1">'+esc(title)+'</b><small>'+esc(sub)+' ↗</small></button>'])
 if(q.trim()){
-;[['Коллекции',9],['Бартер',10],['Серверы и вайп',11],['Сканер лута',12]].forEach(([n,k])=>{if(hit(n))add(n,'Инструменты','go('+k+')')})
+;[['Карта',7],['Плантация',2],['Прокачка',4],['Предметы',3],['Журнал',1],['Напоминания',8],['Коллекции',9],['Бартер',10],['Серверы и вайп',11],['Сканер лута',12]].forEach(([n,k])=>{if(hit(n))add(n,'Инструменты',k===3?'openWiki(1)':k===2?'prod=0;go(2)':'go('+k+')')})
+if(hit('Мой запас'))add('Мой запас','Предметы','inventory()')
+recipes.forEach(r=>{if(hit(r.name))add(r.name,r.tier===4?'Бартер':'Коллекция','recipe('+r.i+')',r.icon)})
+for(const [id,b] of book)if(!b.item&&!b.study&&hit(b.name)&&linksFor(id).length)add(b.name,'Для набора',"detail('"+id+"')",id)
 ;[['Поселения и бонусы районов','towns'],['Кусты и урожай','farm'],['Центр сбыта и продажа лута','sales'],['Грузы','cargo'],['Бонусы соло','solo']].forEach(([n,k])=>{if(hit(n))add(n,'Справочник',"handbook('"+k+"')")})
 cars.forEach(([id])=>{if(hit(lookup(id)[1]))add(lookup(id)[1],'Транспорт',"vehicle('"+id+"')",id)})
 weapons.forEach(([id,name],i)=>{if(hit(name))add(name,'Оружие','gun('+i+')',id)})
@@ -735,7 +752,7 @@ tree.forEach(([id,n])=>{if(hit(n))add(n,'Прокачка',"research('"+id+"')",
 goods.forEach(([n,e,c,r,l,h,u])=>{if(hit(n+' '+e))add(n,c,"detail('"+u+"')",u)})
 db.forEach(([c,n,b],i)=>{if(hit(n+' '+b))add(n,'Гайд','articleOpen('+i+')')})
 }
-$('#hits').innerHTML=list.slice(0,12).join('')||(q.trim()?'<p>Совпадений нет. Попробуй часть названия.</p>':'')}
+$('#hits').innerHTML=list.sort((a,b)=>a[0]-b[0]).slice(0,12).map(a=>a[2]).join('')||(q.trim()?'<p>Совпадений нет. Попробуй часть названия.</p>':'')}
 function articleOpen(i){openWiki(0);filter=db[i][1];render();$('#list details').open=true}
 for(let i=1;i<=3;i++)lookup('plot_sale_'+i)[1]='Документ на участок '+['','I','II','III'][i]
 const book=new Map()
@@ -841,7 +858,7 @@ function itemText(id){
  if(need.length)paragraphs.push('Входит в список необходимого для «'+esc(poi[need[0]][3])+'».')
  const x=lookup(id)
  if(x)paragraphs.push((x[7]&&lookup(x[7])?'Сначала изучи «'+esc(lookup(x[7])[1])+'». ':'')+'Исследование у Ленни стоит '+cash(x[3])+', покупка — '+cash(x[4])+'.')
- if(!paragraphs.length)paragraphs.push(esc(name)+' · '+esc(cat||'Предмет')+'. '+(related.length?'В подборке ниже можно сравнить другие предметы этой категории.':''))
+ if(!paragraphs.length&&!linksFor(id).length)paragraphs.push(esc(name)+' · '+esc(cat||'Предмет')+'. '+(related.length?'В подборке ниже можно сравнить другие предметы этой категории.':''))
  const tags=[id.startsWith('tattoo_')?'Татуировки':cat,a?.[3],size?f.sz.join(' × ')+' яч.':'',f.st>1?'До '+f.st+' шт.':''].filter(Boolean)
  return `<div class="tools">${tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')}</div>${paragraphs.map(t=>'<p>'+t+'</p>').join('')}
  ${cat==='Грузы'?`<details open><summary>Грузы · перевозка и сбыт</summary><p>Для крупного груза нужно место в машине. Проверь тип приёмщика перед поездкой.</p><button class="pill" type="button" onclick="handbook('cargo')">Как перевозить →</button></details>`:''}
@@ -857,7 +874,7 @@ function estimate(input,l,h){
  const q=Math.min(9999,Math.max(1,Math.floor(+input.value)))
  input.closest('.card').querySelector('h3').textContent=input.value&&input.valueAsNumber===q?cash(q*l)+(h>l?' – '+cash(q*h):''):'От 1 до 9 999 шт.'
 }
-function credits(){pop('Об источниках','<p>Тексты, расчёты и подборки подготовлены для ROBRUN APP. Сведения о плантации и местах появления кустов · robrun.info и ROBRUN.PRO. Центр сбыта · ROBRUNDB. Соло · обновление от 10 декабря 2026 года. Поселения · справочный центр Kefir и robrun.info. Игровые характеристики · ROB RUN Wiki, ROBFUN и ROBRUN.PRO. Коллекции и обмены · ROB RUN Wiki и ROBRUN.PRO, данные сообщества. Серверы · ROB RUN Status, CC BY 4.0, время пересчитано в местное. Данные справочника относятся к разным обновлениям игры. Цены и состав добычи могут меняться.</p><p>Предметы и изучения · ROB RUN Wiki, ROBRUN.PRO и robrun.info. Карта · robrunwiki.net и ROBRUN.PRO. Гайды · материалы игры и поддержка Kefir.</p><p>Изображения игры © Kefir. Онлайн · <a href="https://robrunstatus.com/data" target="_blank" rel="noopener">ROB RUN Status</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Данные сгруппированы для графика.</p>')}
+function credits(){pop('Об источниках','<p>Значки зданий Лути-Бей · <a href="https://robrun.info/map/" target="_blank" rel="noopener">атлас ROB RUN</a>. Тексты, расчёты и подборки подготовлены для ROBRUN APP. Сведения о плантации и местах появления кустов · robrun.info и ROBRUN.PRO. Центр сбыта · ROBRUNDB. Соло · обновление от 10 декабря 2026 года. Поселения · справочный центр Kefir и robrun.info. Игровые характеристики · ROB RUN Wiki, ROBFUN и ROBRUN.PRO. Коллекции и обмены · ROB RUN Wiki и ROBRUN.PRO, данные сообщества. Серверы · ROB RUN Status, CC BY 4.0, время пересчитано в местное. Данные справочника относятся к разным обновлениям игры. Цены и состав добычи могут меняться.</p><p>Предметы и изучения · ROB RUN Wiki, ROBRUN.PRO и robrun.info. Карта · robrunwiki.net и ROBRUN.PRO. Гайды · материалы игры и поддержка Kefir.</p><p>Изображения игры © Kefir. Онлайн · <a href="https://robrunstatus.com/data" target="_blank" rel="noopener">ROB RUN Status</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Данные сгруппированы для графика.</p>')}
 let trail=[]
 function detail(id,follow=false){
  if(!follow)trail=[];trail.push(id)
@@ -1071,7 +1088,7 @@ const linksFor=id=>recipes.filter(r=>!r.paused&&r.parts.some(a=>a[0]===id))
 const needed=id=>linksFor(id).some(r=>r.parts.some(([k,n])=>k===id&&owned(k)<n))
 let shopQuery='',tierFilter=-1,stockFilter=false
 function shelf(trade){
- return `<div class="row"><h2>${trade?'Бартер':'Коллекции'}</h2><button class="pill" onclick="go(12)">Сканер ↗</button></div>
+ return `<div class="row"><h2>${trade?'Бартер':'Коллекции'}</h2>${stockLink()}</div>
  <div class="versus"><button class="pill ${!trade?'on':''}" onclick="go(9)">Коллекции · 34</button><button class="pill ${trade?'on':''}" onclick="go(10)">Бартер · 9</button></div>
  ${trade?'<p>Мотель Ленни · дверь SALOON. Для обмена нужны полностью заполненные накопительные предметы.</p><button class="link" onclick="openMotel()">Открыть мотель на карте →</button>':'<p>Отмечай добычу в общем запасе. Ящики принимает контрабандист. Выгода рассчитана до бонусов.</p>'}
  <input type="search" placeholder="Предмет или название" value="${esc(shopQuery)}" oninput="shopQuery=this.value;listShelf()">
@@ -1092,7 +1109,10 @@ function stockButton(id,i,n){
  return `<div class="qty"><button type="button" aria-label="Убрать" onclick="changePart('${id}',-1,${i})" ${owned(id)?'':'disabled'}>−</button><button type="button" class="${owned(id)>=n?'green':''}" onclick="changePart('${id}',${owned(id)>=n?-n:n-owned(id)},${i})">${owned(id)}/${n}</button><button type="button" aria-label="Добавить" onclick="changePart('${id}',1,${i})">+</button></div>`
 }
 function changePart(id,num,i){let top=m.scrollTop;adjust(id,num);recipe(i);m.scrollTop=top;refreshStock()}
-function refreshStock(){if($('#shelf'))listShelf();if(page===0)render();if(page===12)drawBasket()}
+function refreshStock(){
+ document.querySelectorAll('.stockCount').forEach(el=>el.textContent=stockCount())
+ if(page===7)pins()
+ if($('#shelf'))listShelf();if(page===0)render();if(page===12)drawBasket()}
 function recipe(i){
  const r=recipes[i],trade=r.tier===4,missing=r.parts.filter(([id,n])=>owned(id)<n)
  pop(r.name,`${trade?`<div class="line">${thumb(r.icon)}<b>${r.name}</b><span>${r.fee?' + '+cash(r.fee)+' доплаты':'Без доплаты'}</span></div>`:`<div class="gameStats"><div><small>По отдельности</small><b>${cash(r.price-r.gain)}</b></div><div><small>Ящик</small><b>${cash(r.price)}</b></div></div><div class="line">Разница <b class="green">${cash(r.gain)}</b></div>`}
@@ -1101,7 +1121,8 @@ function recipe(i){
  ${r.parts.map(([id,n])=>`<div class="part"><button type="button" class="favrow" onclick="partInfo('${id}',${i})">${thumb(id)}<b>${esc(itemName(id))}</b></button>${stockButton(id,i,n)}</div>`).join('')}
  <p>${missing.length?'Осталось · '+missing.map(([id,n])=>esc(itemName(id))+' ×'+(n-owned(id))).join(', '):'Все предметы собраны'}</p>
  ${missing.length||r.paused?'':`<button type="button" class="btn primary wide" onclick="spend(${i})">Списать после ${trade?'обмена':'упаковки'}</button>`}
- <button type="button" class="btn wide" onclick="trackSet(${i})">${d.goal===i?'Открепить':'На главную'}</button>
+ ${missing.length&&poi.some(p=>missingAt(r,p).length)?`<button type="button" class="btn primary wide" onclick="hunt(${i})">${d.goal===i?'Где найти недостающее':'Выбрать целью и показать на карте'}</button>`:''}
+ <button type="button" class="btn wide" onclick="trackSet(${i})">${d.goal===i?'Открепить':'Закрепить на главной'}</button>
  ${trade?'<button type="button" class="link" onclick="openMotel()">Мотель Ленни →</button>':`<button type="button" class="link" onclick="research('${r.tier?'collection_upgrade_'+r.tier:'collection_table'}')">Изучение у Ленни →</button>`}`)
 }
 function spend(i){
@@ -1130,8 +1151,8 @@ const timeLeft=t=>{
 }
 function servers(){
  return `<div class="row"><h2>Серверы</h2><button class="pill" onclick="fetchServers()">Обновить</button></div>
- ${d.server&&d.wipe>Date.now()?`<div class="card"><small>Мой штат · ${esc(d.server)}</small><h2 class="green">${timeLeft(d.wipe)}</h2><p>До ${date(d.wipe)}</p><button class="btn" onclick="serverAlerts()">Напоминания</button> <button class="link" onclick="wipeForm()">Исправить</button></div>`:''}
- <form class="searchServer" onsubmit="event.preventDefault();findServer()"><input placeholder="ID штата, например EU-0 3781" type="search" id="serverFind" maxlength="24" oninput="showServers()"><button class="btn primary">Найти</button></form>
+ ${d.server&&d.wipe>Date.now()?`<div class="card"><small>Мой штат · ${esc(d.server)}</small><h2 class="green" id="serverTime">${timeLeft(d.wipe)}</h2><p>До ${date(d.wipe)}</p><button class="btn" onclick="serverAlerts()">Напоминания</button> <button class="link" onclick="wipeForm()">Исправить</button></div>`:''}
+ <form class="searchServer" onsubmit="event.preventDefault();findServer()"><input placeholder="ID штата, например EU-0 3781" type="search" id="serverFind" maxlength="24" oninput="showServers();$('#serverMatches').textContent=''"><button class="btn primary">Найти</button></form>
  <div class="tools">${['','EU','US'].map(k=>`<button class="pill ${region===k?'on':''}" onclick="region='${k}';this.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));showServers()">${k||'Все'}</button>`).join('')}<button class="pill" onclick="serverOrder=serverOrder==='new'?'end':'new';this.textContent=serverOrder==='new'?'Свежие ↓':'Скоро вайп';showServers()">${serverOrder==='new'?'Свежие ↓':'Скоро вайп'}</button></div>
  <small id="serverDate">Загружаю список…</small><div id="serverMatches" role="status"></div>
  <details><summary>По возрасту сервера</summary><p>Введи время существования штата из главного меню игры.</p>
@@ -1165,7 +1186,9 @@ async function fetchServers(){
  showServers()
 }
 function serverCode(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+let serverLimit=18
 function showServers(n=18){
+ serverLimit=n
  if(!$('#serverList'))return
  let q=serverCode($('#serverFind').value)
  const found=serverRows.filter(([id,t])=>t>Date.now()&&t<=Date.now()+week&&id.startsWith(region)&&serverCode(id).includes(q)).sort((a,b)=>(b[1]-a[1])*(serverOrder==='new'?1:-1))
@@ -1176,21 +1199,21 @@ let apiAt=0
 async function findServer(){
  const s=serverCode($('#serverFind').value),msg=$('#serverMatches')
  const found=serverRows.find(([id,t])=>serverCode(id)===s&&t>Date.now())
- if(found)return chooseServer(...found)
+ if(found&&found[1]>Date.now())return chooseServer(...found)
  if(!/^(EU|US)\d{2,8}$/.test(s)){msg.textContent='Укажи регион и номер, например EU-0 3781';return}
  if(Date.now()-apiAt<60000){msg.textContent='Повторная проверка ID доступна через минуту';return}
  apiAt=Date.now();msg.textContent='Проверяю…'
  try{
  const result=await (await fetch('https://robrunstatus.com/api/server-estimate?id='+encodeURIComponent(s.slice(0,2)+'-'+s[2]+' '+s.slice(3)),{signal:AbortSignal.timeout(8500)})).json()
  if(typeof result.id!=='string'||!result.known||result.raided||!Number.isFinite(result.next_wipe_ms))throw Error()
- if(!msg.isConnected)return
+ if(!msg.isConnected||serverCode($("#serverFind").value)!==s)return
  msg.textContent='';chooseServer(result.id,result.next_wipe_ms,!result.exact)
- }catch{msg.textContent='Нет актуального времени. Введи возраст сервера вручную.'}
+ }catch{if(msg.isConnected&&serverCode($('#serverFind').value)===s)msg.textContent='Нет актуального времени. Введи возраст сервера вручную.'}
 }
 
-let snapshot,scanArea,templates,basket=[]
+let shotVersion=0,photoLoaded=false,snapshot,scanArea,templates,basket=[]
 function scanner(){
- return `<div class="row"><h2>Сканер лута</h2><span class="pill">Бета</span></div>
+ return `<div class="row"><h2>Сканер лута</h2>${stockLink()}</div>
  <div class="card"><p>Загрузи снимок инвентаря. Выдели один предмет или прямоугольную сетку одинаковых ячеек. Укажи число столбцов и рядов.</p>
  <label class="btn primary wide" for="uploadLoot">Выбрать скриншот</label><input id="uploadLoot" type="file" accept="image/*" hidden onchange="readShot(this.files[0])">
  <p id="scanHint" role="status"></p><div id="scanEditor" hidden><canvas id="screenLoot"></canvas>
@@ -1216,27 +1239,29 @@ function drawBasket(){
  }).join('')
  $('#lootBasket').innerHTML=basket.length?`<div class="card"><small>Базовая стоимость · без бонусов</small><h2>${cash(total)}</h2>${unknown?'Без цены · '+unknown:''}${rows}<button class="btn primary wide" onclick="bankLoot()">Добавить в запас</button></div>`:''
 }
-function bankLoot(){for(const x of basket)adjust(x.id,x.q);basket=[];drawBasket();toast('Запас обновлён')}
-function forgetShot(){snapshot?.close?.();snapshot=null;$('#scanEditor').hidden=true;$('#screenLoot').width=1;$('#uploadLoot').value='';$('#scanReview').innerHTML='';$('#scanHint').textContent=''}
+function bankLoot(){
+ if(basket.some(x=>owned(x.id)+x.q>999))return toast('Лимит 999 шт. на предмет. Проверь количество.')
+ for(const x of basket)adjust(x.id,x.q);basket=[];refreshStock();toast('Запас обновлён')}
+function forgetShot(){shotVersion++;photoLoaded=true;snapshot?.close?.();snapshot=null;$('#scanEditor').hidden=true;$('#screenLoot').width=1;$('#uploadLoot').value='';$('#scanReview').innerHTML='';$('#scanHint').textContent=''}
 async function readShot(file){
  if(!file)return
- const hint=$('#scanHint')
+ const hint=$('#scanHint'),version=++shotVersion
  try{
  if(file.size>20000000)throw Error()
  const pic=await createImageBitmap(file)
- if(!hint.isConnected){pic.close();return}
+ if(!hint.isConnected||version!==shotVersion){pic.close();return}
  snapshot?.close?.();snapshot=pic;setupScreen()
  }catch{hint.textContent='Не удалось прочитать файл. Выбери PNG или JPEG до 20 МБ.'}
 }
 async function scanInit(){
  drawBasket()
  if(snapshot)return setupScreen()
- if(!tg?.initData||new URL(location.href).searchParams.get('photo')!=='1')return
- const hint=$('#scanHint');hint.textContent='Получаю снимок из Telegram…'
+ if(photoLoaded||!tg?.initData||new URL(location.href).searchParams.get('photo')!=='1')return
+ const hint=$('#scanHint'),version=shotVersion;hint.textContent='Получаю снимок из Telegram…'
  try{
  const res=await fetch(service+'/photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auth:tg.initData}),signal:AbortSignal.timeout(15000)})
  if(!res.ok)throw Error()
- if(hint.isConnected)await readShot(await res.blob())
+ const blob=await res.blob();if(hint.isConnected&&shotVersion===version)await readShot(blob)
  }catch{hint.textContent='Снимок недоступен. Пришли фото боту повторно или выбери файл.'}
 }
 function setupScreen(){
@@ -1254,6 +1279,8 @@ function setupScreen(){
 function resetArea(){const c=$('#screenLoot');scanArea=[0,0,c.width,c.height];paintShot()}
 function gridSize(){return ['#scanX','#scanY'].map(k=>Math.min(12,Math.max(1,Math.floor(+$(k).value))))}
 function paintShot(){
+ $('#scanReview').replaceChildren()
+
  const c=$('#screenLoot'),ctx=c.getContext('2d'),[x,y,w,h]=scanArea,[cols,rows]=gridSize()
  ctx.drawImage(snapshot,0,0,c.width,c.height);ctx.fillStyle='#06080c99';ctx.beginPath();ctx.rect(0,0,c.width,c.height);ctx.rect(x,y,w,h);ctx.fill('evenodd')
  ctx.strokeStyle='#c1ff56';ctx.lineWidth=Math.max(1,c.width/500)
@@ -1273,6 +1300,8 @@ function feature(rgb,step){
  return a
 }
 function recognize(){
+ for(const el of [$('#scanX'),$('#scanY')])if(!el.value||!el.checkValidity()){el.focus();return toast('Укажи целое число от 1 до 12')}
+
  if(!templates)templates=Object.entries(iconVectors).map(([id,b64])=>[id,feature(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),3)]).filter(x=>x[1])
  const [cols,rows]=gridSize(),[x,y,w,h]=scanArea,c=$('#screenLoot'),sx=snapshot.width/c.width,sy=snapshot.height/c.height
  if(w/cols<12||h/rows<12)return toast('Выдели область крупнее')
@@ -1291,20 +1320,48 @@ function recognize(){
  let best=[...scores].sort((a,b)=>b[1]-a[1]).slice(0,3)
  if(best.length&&best[0][1]>.43)hits.push([j*cols+i+1,best])
  }
- $('#scanReview').innerHTML=hits.length?`<div class="card"><h3>Проверь совпадения · ${hits.length}/${cols*rows}</h3><small>Номера идут слева направо по рядам. Выбери верное совпадение в каждой строке.</small>${hits.map(([n,list])=>`<p>Ячейка ${n}</p><div class="choices">${list.map(([id])=>`<button onclick="addLoot('${id}');this.parentElement.innerHTML='✓ Добавлено'">${thumb(id)}${esc(itemName(id))}</button>`).join('')}</div>`).join('')}</div>`:'<p>Нет уверенных совпадений. Выдели квадрат вокруг одной иконки или найди предмет вручную.</p>'
+ $('#scanReview').innerHTML=hits.length?`<div class="card"><h3>Проверь совпадения · ${hits.length}/${cols*rows}</h3><small>Номера идут слева направо по рядам. Выбери верное совпадение в каждой строке.</small>${hits.map(([n,list])=>`<p>Ячейка ${n} · ряд ${Math.ceil(n/cols)}, столбец ${(n-1)%cols+1}</p><div class="choices">${list.map(([id])=>`<button onclick="addLoot('${id}');this.parentElement.innerHTML='✓ Добавлено'">${thumb(id)}${esc(itemName(id))}</button>`).join('')}</div>`).join('')}</div>`:'<p>Нет уверенных совпадений. Выдели квадрат вокруг одной иконки или найди предмет вручную.</p>'
  $('#scanReview').scrollIntoView({block:'start'})
 }
 
-const mapSigns={key:'🔑',fence:'💰',heist:'🏦',shop:'🛍️',service:'🏥',home:'🏠',atm:'🏧',cargo:'📦',conquest:'🚩',event:'⚡',parking:'🅿️',l3:'Ⅲ',l2:'Ⅱ',l1:'Ⅰ',place:'🏢',vehicle:'🚘',loot:'🎒',heli:'🚁',treasure:'💎',sell:'💰',npc:'👤',poi:'📍',door:'🚪'}
+const cityArt='Bank Police - - - - Hotel Museum WeaponStore WeaponStore Pharmacy Pharmacy Jewelry Jewelry Minishop Minishop Minishop EquipmentStore EquipmentStore ElectronicStore ElectronicStore Gas Cafe Cafe StripClub SmallHotel SmallHotel - Cottage Cottage Cottage Cottage Cottage'.split(' ')
+const marks={
+ Bank:'M2 9L12 3L22 9ZM5 11V18M10 11V18M14 11V18M19 11V18M2 21H22',
+ Police:'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 11H16M12 7V15',
+ Hotel:'M3 21H21M5 21V4H19V21M9 8H10M14 8H15M9 12H10M14 12H15M10 21V16H14V21',
+ Museum:'M2 7L12 2L22 7V21H2ZM6 10V17M12 10V17M18 10V17',
+ WeaponStore:'M4 5H20L22 12H2ZM4 12V21H20V12M9 21V16H15V21',
+ Pharmacy:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z',
+ Jewelry:'M2 10L7 4H17L22 10L12 21ZM2 10H22M8 10L12 21L16 10L12 4Z',
+ Minishop:'M3 8H21L19 21H5ZM8 10V6A4 4 0 0 1 16 6V10',
+ EquipmentStore:'M8 3Q12 10 16 3L20 5V20H4V5ZM8 12H16V17H8Z',
+ ElectronicStore:'M2 4H22V17H2ZM8 21H16M12 17V21M6 11L9 8',
+ Gas:'M3 21V3H15V21M2 21H16M6 6H12V11H6ZM15 12Q18 12 18 16A2 2 0 0 0 22 16V8L19 5',
+ Cafe:'M3 9H17V14Q17 19 10 19Q3 19 3 14ZM17 10H21Q23 15 17 15M2 22H19M8 6L7 3M13 6L12 3',
+ StripClub:'M3 4H21L12 14ZM12 14V21M7 21H17M7 8H17',
+ SmallHotel:'M2 5V20M22 20V12H2M4 12V8H9V12M11 12V7H18Q22 7 22 12M2 17H22',
+ Cottage:'M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21',
+ fence:'M2 6H15V17H2ZM15 9H19L22 13V17H15M5 17A2 2 0 1 0 9 17M16 17A2 2 0 1 0 20 17M6 11H11M9 9V13',
+ atm:'M2 4H22V10H19M5 10H2V4M5 8H19V21H5ZM10 14A2 2 0 1 0 14 14A2 2 0 1 0 10 14',
+ cargo:'M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22M7 5L17 10',
+ conquest:'M5 22V3H21L17 8L21 13H5',
+ event:'M14 2L4 14H11L10 22L20 10H13Z',
+ parking:'M3 3H21V21H3ZM9 17V7H13A3 3 0 0 1 13 13H9',
+ vehicle:'M3 11L6 5H18L21 11V18H3ZM3 11H21M6 14H8M16 14H18M5 18V20M19 18V20',
+ heli:'M4 4H18M11 4V9M2 8L5 13H8Q9 6 17 10L22 16H11L8 13M14 16V20M10 20H21',
+ sell:'M6 3H18L15 8Q28 21 12 21Q-4 21 9 8ZM8 8H16M12 12V17M10 14H14',
+ npc:'M7 8A5 5 0 1 0 17 8A5 5 0 1 0 7 8M3 21Q4 15 12 15Q20 15 21 21Z',
+ door:'M3 21H21M6 21V3H18V21M14 13H15',
+ poi:'M12 22Q3 14 4 9A8 8 0 1 1 20 9Q21 14 12 22ZM9 10A3 3 0 1 1 15 10A3 3 0 1 1 9 10',
+ l1:'M5 15L12 9L19 15',l2:'M5 12L12 6L19 12M5 18L12 12L19 18',l3:'M5 9L12 3L19 9M5 15L12 9L19 15M5 21L12 15L19 21',
+ key:'M11 11A5 5 0 1 0 8 14L16 22L21 17L18 14L16 16Z',
+ bush:'M12 22V13Q4 13 3 5Q12 5 12 13Q12 3 22 3Q21 13 12 13'
+}
 function sign(i){
- const p=poi[i]
- if(layer==='Кусты')return '🌱'
- if(layer==='Мои ключи')return '🔑'
- if(layer==='Для наборов')return '📦'
- if(p[9]==='shop'||p[9]==='heist'){
- for(const [re,s] of [[/Аптека/,'💊'],[/Галерея/i,'🖼️'],[/отель/i,'🏨'],[/заправка/i,'⛽'],[/Ювелир/,'💍'],[/Кафе/,'🍔'],[/экипировки/,'🎒'],[/электроники/,'💻'],[/Полицейский/,'🚓'],[/Минимаркет/,'🛒']])if(re.test(p[3]))return s
- }
- return mapSigns[p[9]]||'📍'
+ const p=poi[i],type=p[9],art=cityArt[i]
+ const code=layer==='Кусты'?'bush':art&&art!=='-'?art:({service:'Pharmacy',loot:'cargo',treasure:'Jewelry',place:'Hotel'})[type]||type
+ const src=code===art?'<img alt="" decoding="async" referrerpolicy="no-referrer" src="https://robrun.info/map/assets/buildings/'+art+'.webp" onload="this.previousElementSibling.style.display=\'none\'" onerror="this.remove()">':''
+ return '<span class="mapGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(marks[code]||marks.poi)+'"/></svg>'+src+'</span>'
 }
 const hasKey=i=>poi[i][5].filter(isKey).some(x=>d.keys?.includes(x[2]))
 function setKey(id){
@@ -1324,15 +1381,48 @@ function myPanel(){
  const target=recipes.find(r=>r.i===d.goal)||recipes.filter(r=>!r.paused&&started(r)).sort((a,b)=>ratio(b)/b.parts.length-ratio(a)/a.parts.length)[0]
  const ready=d.tables.filter(t=>t.end<=Date.now()).length
  const live=d.tables.slice().sort((a,b)=>a.end-b.end)
- return `<div class="myTitle"><h2>Моя игра</h2><button class="link" onclick="go(11)">Серверы →</button></div>
+ return `<div class="myTitle"><h2>Моя игра</h2>${stockLink()}</div>
  <div class="myGrid"><div id="wipeBox">${wipeBlock()}</div>
- ${live.length?`<button class="quickStat" onclick="prod=0;go(2)"><small>Плантация · ${ready} из ${live.length} готовы</small>${live.slice(0,3).map(t=>`<div class="row"><span>${esc(t.name)}</span><b data-end="${t.end}"></b></div>`).join('')}</button>`:''}
+ ${live.length?`<button class="quickStat" onclick="prod=0;go(2)"><small>Плантация · <span id="readyNow">${ready}</span> из ${live.length} готовы</small>${live.slice(0,3).map(t=>`<div class="row"><span>${esc(t.name)}</span><b data-end="${t.end}"></b></div>`).join('')}</button>`:''}
  ${target?`<button class="quickStat" onclick="recipe(${target.i})"><small>${target.tier===4?'Бартер':'Коллекция'} · ${ratio(target)}/${target.parts.length}</small><div class="row"><b>${target.name}</b><span class="green">${target.price?cash(target.price):'→'}</span></div><progress max="${target.parts.length}" value="${ratio(target)}"></progress></button>`:''}
  ${d.done?.length?`<button class="quickStat" onclick="go(4)"><small>Изучено у Ленни</small><b>${tree.filter(x=>learned(x[0])).length} / ${tree.length}</b><progress value="${tree.filter(x=>learned(x[0])).length}" max="${tree.length}"></progress></button>`:''}
  ${d.logs.length?`<button class="quickStat" onclick="go(1)"><small>Последняя сессия · ${d.logs[0].min} мин</small><b>${cash(d.logs[0].inc-d.logs[0].cost)}</b></button>`:''}</div>`
 }
 function quickNav(){
  return `<div class="fastLinks">${[['Коллекции',9,'antique_2'],['Бартер',10,'action_camera_1_cumulative'],['Серверы',11,'settlement_sale_1'],['Сканер',12,'phone_4']].map(([n,k,id])=>`<button class="${page===k?'active':''}" onclick="go(${k})">${thumb(id)}${n}</button>`).join('')}</div>`
+}
+
+for(const r of recipes)for(const [id] of r.parts)if(!book.has(id)&&bonusNames[id])book.set(id,{name:bonusNames[id]})
+const stockIds=()=>Object.keys(d.stock||{}).filter(id=>book.has(id)&&owned(id)>0)
+const stockCount=()=>stockIds().reduce((s,id)=>s+owned(id),0)
+function stockLink(){
+ return '<button class="pill" onclick="inventory()">Запас · <span class="stockCount">'+stockCount()+'</span></button>'
+}
+function inventory(){
+ pop('Мой запас','<input id="stockQ" type="search" placeholder="Найти или добавить предмет" oninput="showStock()"><div id="stockList"></div><button type="button" class="link" onclick="go(12)">Добавить со скриншота →</button>')
+ showStock()
+}
+function showStock(){
+ const q=norm($('#stockQ').value.trim()),ids=stockIds()
+ const matches=q?[...new Set([...ids,...goods.map(g=>g[6]),...recipes.flatMap(r=>r.parts.map(a=>a[0]))])].filter(k=>norm(itemName(k)).includes(q)).slice(0,40):ids
+ $('#stockList').innerHTML=matches.map(id=>{
+ const link=linksFor(id).find(r=>r.i===d.goal)||linksFor(id)[0]
+ const hint=link?link.name:book.get(id).item?.[2]||''
+ return `<div class="part"><button type="button" class="favrow" onclick="detail('${id}')">${thumb(id)}<span>${esc(itemName(id))}<small style="display:block">${esc(hint)}</small></span></button><div class="qty"><button type="button" aria-label="Убрать" onclick="stockStep('${id}',-1)" ${owned(id)?'':'disabled'}>−</button><button type="button" aria-label="Изменить количество" onclick="stockEdit('${id}')">${owned(id)}</button><button type="button" aria-label="Добавить" onclick="stockStep('${id}',1)" ${owned(id)>=999?'disabled':''}>+</button></div></div>`
+ }).join('')||(q?'<p>Ничего не найдено</p>':'<p>Запас пуст. Введи название предмета или открой сканер.</p>')
+}
+function stockStep(id,n){adjust(id,n);refreshStock();showStock()}
+function stockEdit(id){
+ const q=$('#stockQ').value
+ pop(esc(itemName(id)),`<label>В запасе<input name="count" type="number" inputmode="numeric" min="0" max="999" required value="${owned(id)}"></label><small>Укажи 0, чтобы убрать предмет.</small>`,f=>{
+ adjust(id,Number(f.count)-owned(id));refreshStock();inventory();$('#stockQ').value=q;showStock()
+ })
+}
+function missingAt(r,p){return r&&r.parts.filter(([id,n])=>owned(id)<n&&p[6].some(a=>a[1]===id))}
+function hunt(i){
+ const ix=poi.findIndex(p=>missingAt(recipes[i],p).length)
+ if(ix<0)return
+ d.goal=i;storeCycles();mapId=poi[ix][0];mapQuery='';layer='Моя цель';zoom=1;mapLimit=18;go(7)
 }
 
 route();pullCycles()
