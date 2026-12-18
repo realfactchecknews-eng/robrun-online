@@ -12,12 +12,12 @@ const data=vm.runInNewContext([
   part('const atlas=','let mapId'),part('const findBush=','\n'),
   part('const landmarks=','let district='),part('const sections=','let branch='),
   part('const subjectNotes=','function itemText'),part('const effects=','function studyInfo'),
-  part('const metricNames=','const remaining='),part('const sets=',',iconVectors='),
+  part('const isShotgun=','const gLabels='),part('const metricNames=','const remaining='),part('const sets=',',iconVectors='),
   part('const exchanges=','const itemName='),part('const recipes=','const owned='),
   part('const possibleLoot=','for(const [id,indexes]'),
-  '({goods,facts,tree,weapons,poi,atlas,landmarks,districts,sections,cars,subjectNotes,categoryNotes,effects,metricNames,modelNode,modelPrice,bonusNames,recipes,possibleLoot,extraLoot,findBush})'
+  '({isShotgun,goods,facts,tree,weapons,poi,atlas,landmarks,districts,sections,cars,subjectNotes,categoryNotes,effects,metricNames,modelNode,modelPrice,bonusNames,recipes,possibleLoot,extraLoot,findBush})'
 ].join(';\n'))
-const {goods,facts,tree,weapons,poi,atlas,landmarks,districts,sections,cars,subjectNotes,categoryNotes,effects,metricNames,modelNode,modelPrice,bonusNames,recipes,possibleLoot,extraLoot,findBush}=data
+const {isShotgun,goods,facts,tree,weapons,poi,atlas,landmarks,districts,sections,cars,subjectNotes,categoryNotes,effects,metricNames,modelNode,modelPrice,bonusNames,recipes,possibleLoot,extraLoot,findBush}=data
 const entries=new Map(), byId=id=>entries.get(id)
 function add(id,name,cat,attrs={}){
   if(!id)return
@@ -153,8 +153,8 @@ for(const a of all){
   }
   if(w){
     action='/?tab=weapons&compare='+a.k;label='Сравнить оружие'
-    bits.push('Урон '+w[2]+', в голову '+w[3]+'. Магазин на '+w[5]+' патр. Базовая цена '+money(price(a))+'.')
-    details=block('Характеристики',stats(metricNames.map((name,i)=>[name,w[2+i]+['','',' выстр./мин',' патр.',' м',''][i]]))+'<p class="note">Данные для ROB RUN 0.7.0. Урон в секунду указан без перезарядки.</p>'+link('/?tab=weapons&model='+a.k,'Открыть модель в приложении →'))
+    bits.push((isShotgun(w)?'Расчёт для 8 дробин по 9 урона. При полном попадании урон ':'Урон ')+w[2]+', в голову '+w[3]+'. Магазин на '+w[5]+' патр. Базовая цена '+money(price(a))+'.')
+    details=block('Характеристики',stats(metricNames.map((name,i)=>[name,w[2+i]+['','',' выстр./мин',' патр.',' м',''][i]]))+'<p class="note">Данные для ROB RUN 0.7.0. Урон в секунду указан без перезарядки.'+(isShotgun(w)?' Оценка без брони и разброса. Для головы применён множитель 1,5 до округления.':'')+'</p>'+link('/?tab=weapons&model='+a.k,'Открыть модель в приложении →'))
     if(!t)table.push(['Покупка',money(price(a))])
     const family=all.filter(b=>b!==a&&b.w&&b.name.split(' Mk')[0]===a.name.split(' Mk')[0])
     details+=block('Другие версии',family.map(b=>row(b,'Магазин '+b.w[5]+' · '+b.w[6]+' м')).join(''))

@@ -1020,6 +1020,13 @@ function jumpTree(i){branch=i;treeQuery='';go(4)}
 function garage(){return `<h2>Транспорт</h2><div class="tools">${['По цене','По скорости','По грузам'].map((n,i)=>'<button class="pill '+(sortBy===i?'on':'')+'" onclick="sortBy='+i+';render()">'+n+'</button>').join('')}<button class="link" onclick="jumpTree(1)">Тюнинг ↗</button></div><div class="results">${cars.slice().sort((a,b)=>sortBy===1?b[1]-a[1]:sortBy===2?(parseInt(b[5])||0)-(parseInt(a[5])||0):lookup(a[0])[4]-lookup(b[0])[4]).map(([id,s,a,h,t,c])=>`<button class="item" onclick="vehicle('${id}')">${thumb(id)}<h3>${lookup(id)[1]}</h3><small>${a===null?'Вертолёт':'Скорость '+s+' · Грузы '+c}</small><div class="price">${cash(lookup(id)[4])}</div></button>`).join('')}</div>
 <details><summary>Аренда и служебные машины</summary><p>Fukurou Spark выдаётся в аренду до покупки личного транспорта. Багажник на 12 ячеек, одно грузовое место. Забери вещи до смены машины.</p><p>На смене доступны Longhorn Outrider и патрульная машина. Полицейский Longhorn Wild отличается от гражданского. В таблице вики у служебных версий по 42 ячейки и 12 грузовых мест.</p></details>`}
 function vehicle(id){let [,s,a,h,t,c,seats,l]=cars.find(x=>x[0]===id);pop(lookup(id)[1],`${thumb(id)}${heart(id)}<p>Поселение от уровня ${l} · ${seats?seats+' места':'Нужна вертолётная площадка'}</p>${[['Скорость',s],['Разгон',a],['Управляемость',h]].filter(x=>x[1]!==null).map(([k,v])=>k+' · '+v+'<progress aria-label="'+k+'" max="100" value="'+v+'"></progress>').join('')}${seats?'<p>Багажник · '+t+' ячеек<br>Грузовые места · '+c+'</p><small>Стрелка показывает максимум после установки сумок или каркасов.</small>':''}<h3>Покупка · ${cash(lookup(id)[4])}</h3><button type="button" class="btn primary" onclick="research('${id}')">Путь у Ленни →</button>`)}
+// Keep the raw pellet values in guide.js. Use full-hit estimates for comparison.
+const isShotgun=w=>/^(Harris 500|ORDR-12|TAG-12K) Mk/.test(w[1])
+for(const w of weapons.filter(isShotgun)){
+ w[2]=String(9*8)
+ w[3]=String(9*8*1.5)
+ w[7]=String(Math.round(72*w[4]/60))
+}
 const gLabels=['Урон','В голову','Темп','Магазин','Дальность','DPS']
 const metricNames=['Урон','Урон в голову','Скорострельность','Магазин','Дальность полного урона','Урон в секунду']
 const gunKey=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -1032,7 +1039,7 @@ let pair=[-1,-1]
 function statsCard(w){
  const i=weapons.indexOf(w)
  return `<div class="gameStats">${metricNames.map((n,k)=>`<div><small>${n}</small><b>${statText(w,k)}</b></div>`).join('')}</div>
- <small>ROB RUN 0.7.0 · DPS без пауз на перезарядку</small>
+ <small>${isShotgun(w)?'Оценка при попадании всех 8 дробин · 9 × 8 в корпус, множитель головы ×1,5 до округления. ':''}DPS без перезарядки и брони</small>
  <button type="button" class="btn primary wide" onclick="compareModels(${i})">Сравнить с другой моделью</button>`
 }
 function compareModels(first){
@@ -1045,8 +1052,9 @@ function compareModels(first){
  }
  $('#differences').innerHTML=(ready?'<small>Зелёным отмечены меньшие затраты и бо́льшие значения характеристик.</small>':'<p>Выбери две разные модели или версии Mk.</p>')+
  row('Базовая цена',modelPrice,cash,true)+row('Осталось изучить до цели',w=>modelNode(w)?remaining(modelNode(w)[0]):null,cash,true)+
+ row('DPS на $1 000',w=>modelPrice(w)?1000*w[7]/modelPrice(w):null,v=>v.toFixed(2).replace('.',','))+
  metricNames.map((n,k)=>row(n,w=>+w[k+2],v=>fmt(v)+['','',' / мин',' шт.',' м',''][k])).join('')+
- '<small>Пути рассчитаны отдельно с учётом твоих отметок. Прочерк означает, что данных нет. Цены до скидок.</small>'+
+ '<small>Для дробовиков показана оценка при попадании всех 8 дробин без брони и перезарядки. Пути рассчитаны отдельно с учётом твоих отметок. Прочерк означает, что данных нет. Цены до скидок.</small>'+
  '<div class="versus">'+pair.map(i=>i<0?'':`<button type="button" class="pill" onclick="gun(${i})">${esc(weapons[i][1])} →</button>`).join('')+'</div>'
  m.scrollTop=0
 }
